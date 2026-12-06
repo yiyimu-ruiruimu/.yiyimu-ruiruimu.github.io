@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0253)file:///E:/%E6%95%99%E7%A7%91%E7%A0%94/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E8%AF%BE%E6%94%B9/%E5%AE%9E%E8%B7%B5%E6%95%99%E5%AD%A6%E5%B9%B3%E5%8F%B01123/%E6%99%BA%E8%83%BD%E5%AE%9E%E8%B7%B5%E5%B9%B3%E5%8F%B0-%E5%8A%A0vlan.html -->
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -739,6 +738,59 @@
                 margin-bottom: 10px;
                 line-height: 1.6;
             }
+    /* ===== 折叠全览模式：所有阶段同页展示，按阶段折叠 ===== */
+    .timeline { position: sticky; top: 0; z-index: 40; flex-wrap: wrap; gap: 4px; }
+    .overview-toolbar {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        padding: 12px 30px; background: #f7fafc; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #4a5568;
+    }
+    .overview-toolbar button {
+        background: #fff; color: #1a6bc4; border: 1px solid #c2d1e0; border-radius: 5px;
+        padding: 6px 14px; margin-left: 8px; cursor: pointer; font-size: 13px;
+    }
+    .overview-toolbar button:hover { background: #ebf4ff; }
+    .overview-links a { margin-right: 18px; }
+    .overview-section {
+        border: 1px solid #dde4ec; border-radius: 10px; margin: 18px 30px;
+        overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.04); scroll-margin-top: 70px;
+    }
+    .overview-section > summary {
+        cursor: pointer; list-style: none; padding: 14px 20px; font-size: 17px; font-weight: 600;
+        color: #1a6bc4; background: #eef4fb; display: flex; justify-content: space-between; align-items: center;
+    }
+    .overview-section > summary::-webkit-details-marker { display: none; }
+    .overview-section[open] > summary { border-bottom: 1px solid #dde4ec; }
+    .overview-section > summary::before { content: '▸ '; margin-right: 6px; }
+    .overview-section[open] > summary::before { content: '▾ '; }
+    .sum-tip { font-size: 12px; font-weight: 400; color: #718096; }
+    .phase-intro {
+        margin: 0; padding: 14px 20px; background: #f0f7ff; color: #2c4a6b;
+        font-size: 14px; line-height: 1.7; border-bottom: 1px solid #d6e6fa;
+    }
+    .phase-intro strong { color: #1a6bc4; }
+    .overview-body { display: grid; grid-template-columns: 7fr 5fr; }
+    .overview-section > .overview-body:nth-of-type(2) { border-top: 1px dashed #cbd5e0; }
+    .pane-left { padding: 20px; background: #f9fbfd; min-width: 0; }
+    .pane-right { padding: 20px; border-left: 1px solid #eaeef2; min-width: 0; }
+    /* 全览模式：强制显示所有阶段与子阶段内容 */
+    body.overview-mode .network-stage,
+    body.overview-mode .exp-stage,
+    body.overview-mode .substage,
+    body.overview-mode .exp-substage,
+    body.overview-mode .dynamic-content,
+    body.overview-mode .exp-dynamic,
+    body.overview-mode .app-content { display: block !important; animation: none !important; }
+    body.overview-mode .content { display: block; min-height: 0; }
+    body.overview-mode .container { overflow: visible; } /* 否则时间线 sticky 吸顶失效 */
+    body.overview-mode .nav-buttons { display: none; }
+    body.overview-mode .substage-btn,
+    body.overview-mode .dynamic-btn { display: none !important; }
+    body.overview-mode .explanation { border-left: none; overflow: visible; }
+    @media (max-width: 900px) {
+        .overview-body { grid-template-columns: 1fr; }
+        .pane-right { border-left: none; border-top: 1px solid #eaeef2; }
+        .overview-section { margin: 14px; }
+    }
     </style>
 
 
@@ -749,6 +801,8 @@
     <script src="../auth-utils.js"></script>
     <script>
     (async function() {
+        // 本地预览（localhost / 127.0.0.1）跳过登录拦截，方便查看界面；线上仍强制登录
+        if (['localhost', '127.0.0.1'].indexOf(window.location.hostname) !== -1) return;
         const identity = await initIdentity();
         if (!identity) return;
         const user = identity.currentUser();
@@ -796,28 +850,23 @@
     <div class="container">
         <header>
             <h1>计算机网络智能实践教学平台</h1>
-            <div class="subtitle">极客科技有限公司网络演进历程</div>
+            <div class="subtitle">极客科技有限公司网络建设 · 五大项目阶段（工程情境驱动）</div>
         </header>
 
 
         <div class="timeline">
             <div class="timeline-progress" id="timelineProgress" style="width: 0%;"></div>
-            <div class="timeline-item" data-stage="1">局域网</div>
-            <div class="timeline-item" data-stage="2">虚拟局域网</div>
-            <div class="timeline-item" data-stage="3">网络互联</div>
-            <div class="timeline-item" data-stage="4">广域网PPP</div> 
-            <div class="timeline-item" data-stage="5">应用配置</div>
-            <!-- 新增网络安全时间线项 -->
-            <div class="timeline-item" data-stage="6">网络安全</div>
-            <div class="timeline-item" data-stage="7">数据流分析</div>    
-            <div class="timeline-item" data-stage="8">综合实践</div> <!-- 确保此项存在 -->    
-        
+            <div class="timeline-item" data-stage="1">项目一 · 企业初创</div>
+            <div class="timeline-item" data-stage="2">项目二 · 部门扩张</div>
+            <div class="timeline-item" data-stage="3">项目三 · 跨区域互联</div>
+            <div class="timeline-item" data-stage="4">项目四 · 安全防护</div>
+            <div class="timeline-item" data-stage="5">项目五 · 智能运维</div>
         </div>
         
         <div class="content">
             <div class="network-display">
                 <!-- 智能答疑助手链接（所有阶段可见） -->
-                <a href="https://yuanqi.tencent.com/webim/#/chat/OFcrDA?appid=2002290233735774592&experience=true" class="info-link" target="_blank" position: relative; z-index: 10; display: inline-block; margin-bottom: 15px;">
+                <a href="https://yuanqi.tencent.com/webim/#/chat/OFcrDA?appid=2002290233735774592&experience=true" class="info-link" target="_blank" style="position: relative; z-index: 10; display: inline-block; margin-bottom: 15px;">
                     智能助教（所有阶段通用）</a>             
 
                 <!-- 添加阶段1自测链接 -->
@@ -983,7 +1032,7 @@
                                 <div class="command-example">BJ-路由器: network 20.0.1.0</div>
                             </div>
                             <div class="highlight">
-                                <a href="./operation_tutorial_video/RIP-config.mp4" class="info-link" target="_blank">点击查看RIP动态路由协议配置讲解</a>      
+                                <a href="./operation_tutorial_video/RIP_config.mp4" class="info-link" target="_blank">点击查看RIP动态路由协议配置讲解</a>
                                 <a href="./homework/RIP_dynamic_routing_experiment.docx" class="info-link">点击RIP动态路由配置实验作业（选做）</a>
                             </div>
                             <div class="command-display">
@@ -1208,7 +1257,7 @@
                             
                             <div class="command-comment">// 2. 应用到路由器连接财务网段的接口（假设为fastethernet 6/0，出站方向）</div>
                             <div class="command-example">Router(config)# interface fastethernet 6/0</div> <!-- 连接财务网段的接口（需按实际拓扑调整） -->
-                            <div class="command-example">Router(config-if)# ip access-group 10 out</div> <!-- 入站流量应用ACL规则（靠近目标，符合标准ACL原则） -->
+                            <div class="command-example">Router(config-if)# ip access-group 10 out</div> <!-- 出站方向应用ACL规则（靠近目标，符合标准ACL原则） -->
                             
                             <h4>示例2：扩展ACL配置（不允许市场部访问财务服务器）</h4>
                             <div class="command-comment">// 1. 创建扩展ACL（编号100，属于扩展ACL范围100-199）</div>
@@ -1216,7 +1265,7 @@
                             <div class="command-example">Router(config)# access-list 100 permit ip any any</div> <!-- 允许访问财务其他设备 -->
                             
                             <div class="command-comment">// 2. 应用到路由器连接市场网段的接口（假设为fastethernet 7/0，入站方向）</div>
-                            <div class="command-example">Router(config)# interface fastethernet 7/0</div> <!-- 连接研发网段的接口（靠近源，符合扩展ACL原则） -->
+                            <div class="command-example">Router(config)# interface fastethernet 7/0</div> <!-- 连接市场网段的接口（靠近源，符合扩展ACL原则） -->
                             <div class="command-example">Router(config-if)# ip access-group 100 in</div> <!-- 入站流量应用ACL规则 -->
                             <div class="command-comment">// 3. 验证ACL配置</div>
                             <div class="command-example">Router# show access-lists</div> <!-- 查看所有ACL规则及命中次数 -->
@@ -1250,10 +1299,11 @@
 
                     </div>
 
-                    <!-- 6.3 新增NAT技术子项目 -->
-                    <div class="network-stage" id="stage6">
+                    <!-- 6.3 新增NAT技术子项目（放在 6.1/6.2 同一个 stage6 容器内，
+                         避免重复 id 导致 NAT 内容无法显示） -->
+                    <div class="nat-container">
                         <!-- NAT技术子项目 -->
-                        <div class="substage active" id="substage6.3">
+                        <div class="substage" id="substage6.3">
                             <div class="highlight">
                                 <p><strong>问题导入：</strong> "公司内部网络使用私有IP地址，无法直接访问互联网，同时需要保护内部网络结构不被外部知晓，如何解决？"</p>
                                 <p><strong>答案：</strong>"配置网络地址转换（NAT）技术"</p>
@@ -1265,12 +1315,12 @@
                             </div>
 
                             <div class="network-topology" id="topology6.3">
-                                <!-- 替换为你的NAT拓扑图路径 -->
-                                <img src="./fig/vpn.png" alt="NAT技术拓扑图" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                <img src="./fig/vpn.png" alt="NAT 实验拓扑示意图（当前借用 VPN 拓扑图，专用拓扑待补充）" title="当前使用 VPN 拓扑图作示意，NAT 专用拓扑图待补充" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                             </div>
 
-                            <a href="./pkt/vpn.pkt" class="info-link">点击下载NAT配置拓扑</a>
-                            <a href="./operation_tutorial_video/nat_config.mp4" class="info-link" target="_blank">点击查看NAT配置讲解</a>
+                            <p style="color:#718096; font-size:14px; margin:10px 0;">
+                                说明：NAT 专用实验拓扑文件与讲解视频尚未提供；下方给出配置命令，实验指导书与报告模板见右侧说明区。
+                            </p>
 
                             <div class="command-display">
                                 <h4>NAT配置命令</h4>
@@ -2003,7 +2053,7 @@
                                 <li>隐藏内部网络拓扑：外部仅能看到公共IP，无法获取私有IP段</li>
                                 <li>提升网络安全性：隔绝外部直接访问内部设备，减少攻击面</li>
                             </ul>
-                            <h4 style="color: #4a5568; margin: 15px 0;">二、NAT的三种常见类型</h4>
+                            <h4 style="color: #4a5568; margin: 15px 0;">一、NAT的三种常见类型</h4>
                             <ul style="list-style: disc; padding-left: 20px; line-height: 1.8;">
                                 <li><strong>静态NAT</strong>：私有IP与公共IP一对一固定映射（适用于服务器对外提供服务）</li>
                                 <li><strong>动态NAT</strong>：私有IP从公共IP池中随机获取映射（适用于多设备访问互联网）</li>
@@ -2205,13 +2255,14 @@
                     document.querySelectorAll('.exp-substage[id^="exp-substage6."]').forEach(es => es.classList.remove('active'));
                     document.getElementById('exp-substage6.1').classList.add('active');
                 } else if (currentStage === 8) { // 综合实践阶段
-                    // 激活第一个项目（基础网络实践）
-                    document.querySelectorAll('.substage-btn[data-substage^="6."]').forEach(btn => btn.classList.remove('active'));
-                    document.querySelector('.substage-btn[data-substage="6.1"]').classList.add('active');
-                    document.querySelectorAll('.substage[id^="substage6."]').forEach(s => s.classList.remove('active'));
-                    document.getElementById('substage6.1').classList.add('active');
-                    document.querySelectorAll('.exp-substage[id^="exp-substage6."]').forEach(es => es.classList.remove('active'));
-                    document.getElementById('exp-substage6.1').classList.add('active');
+                    // 激活第一个项目（基础实践），原代码误操作了 6.1 网络安全子阶段
+                    document.querySelectorAll('.substage-btn[data-substage^="8."]').forEach(btn => btn.classList.remove('active'));
+                    document.querySelector('.substage-btn[data-substage="8.1"]').classList.add('active');
+                    document.querySelectorAll('.exp-substage[id^="exp-substage8."]').forEach(es => es.classList.remove('active'));
+                    document.getElementById('exp-substage8.1').classList.add('active');
+                    document.getElementById('topology8-base').style.display = 'flex';
+                    document.getElementById('resource8-base').style.display = 'block';
+                    document.getElementById('content8-advanced').style.display = 'none';
                 }
                 else if (currentStage === 7) { // 数据流分析阶段
                     // 激活数据流分析阶段内容和说明
@@ -2229,9 +2280,10 @@
                 // 5. 更新进度条
                 updateProgress();
             }
-            // 时间线点击事件
+            // 时间线点击事件（全览模式下由底部脚本接管为页内导航，此处跳过）
             timelineItems.forEach((item) => {
                 item.addEventListener('click', () => {
+                    if (document.body.classList.contains('overview-mode')) return;
                     goToStage(parseFloat(item.dataset.stage));
                 });
             });
@@ -2485,4 +2537,134 @@
         });
     </script>    
 
+    <script>
+    // 折叠全览：按「工程情境驱动」的五大项目阶段重新组织原有技术内容，同页可见、可折叠
+    (function() {
+        function buildOverview() {
+            var content = document.querySelector('.content');
+            if (!content || !document.getElementById('stage1')) return;
+            document.body.classList.add('overview-mode');
+
+            var display = content.querySelector('.network-display');
+
+            // 五大项目阶段：业务每扩展一次，网络随之调整；把原有技术阶段归入对应项目
+            var phases = [
+                {
+                    name: '企业初创',
+                    bg: '极客公司成立之初，几名成员在一间办公室办公。业务刚起步，首要任务是把电脑连起来——完成 IP 地址规划、设备连接与交换机基础配置，让内部网络真正可用。',
+                    stages: [1]
+                },
+                {
+                    name: '部门扩张',
+                    bg: '公司业务增长，研发部、市场部、财务部相继成立。所有设备挤在同一台交换机上，广播风暴与安全隐患随之而来；与此同时，各类业务应用陆续上线。需要划分 VLAN 隔离部门，并部署 DHCP、DNS、Web、FTP、Email 等服务支撑业务。',
+                    stages: [2, 5]
+                },
+                {
+                    name: '跨区域互联',
+                    bg: '业务走出北京总部，分支机构与合作伙伴分布在异地，网络必须跨越广域网安全可靠地互联。从单臂路由、静态路由到 RIP/OSPF/BGP 动态路由，再到 PPP 广域网链路，逐步打通总部与分支。',
+                    stages: [3, 4]
+                },
+                {
+                    name: '安全防护',
+                    bg: '核心业务与财务数据陆续上线，员工开始远程办公，越权访问与数据泄露风险凸显。需要通过 ACL 访问控制、IPsec VPN 加密隧道与 NAT 地址转换，为业务筑起安全边界。',
+                    stages: [6]
+                },
+                {
+                    name: '智能运维',
+                    bg: '网络规模与复杂度持续上升，故障定位日益困难。借助 Wireshark 抓包与 Packet Tracer 数据流分析看清网络运行，并在 SOHO、酒店等真实业务场景中完成综合设计与优化。',
+                    stages: [7, 8]
+                }
+            ];
+            var cn = ['一', '二', '三', '四', '五'];
+
+            // 顶部通用入口（智能助教 / 智能自测）提升到工具栏
+            var globalLinks = [];
+            if (display) {
+                Array.prototype.slice.call(display.children).forEach(function(child) {
+                    if (child.classList && (child.classList.contains('info-link') || child.classList.contains('self-test-link'))) {
+                        globalLinks.push(child);
+                    }
+                });
+            }
+
+            var sections = [];
+            phases.forEach(function(phase, idx) {
+                var section = document.createElement('details');
+                section.className = 'overview-section';
+                section.id = 'overview-stage-' + (idx + 1);
+                if (idx === 0) section.open = true;
+
+                var summary = document.createElement('summary');
+                summary.innerHTML = '<span>项目' + cn[idx] + ' · ' + phase.name + '</span><span class="sum-tip">点击展开 / 折叠</span>';
+                section.appendChild(summary);
+
+                var intro = document.createElement('div');
+                intro.className = 'phase-intro';
+                intro.innerHTML = '<strong>业务情境：</strong>' + phase.bg;
+                section.appendChild(intro);
+
+                // 一个项目阶段可包含多个技术阶段；每个技术阶段自成一个左右分栏
+                phase.stages.forEach(function(n) {
+                    var left = document.getElementById('stage' + n);
+                    var right = document.getElementById('exp-stage' + n);
+                    if (!left && !right) return;
+                    var body = document.createElement('div');
+                    body.className = 'overview-body';
+                    var leftPane = document.createElement('div');
+                    leftPane.className = 'pane-left';
+                    var rightPane = document.createElement('div');
+                    rightPane.className = 'pane-right';
+                    if (left) leftPane.appendChild(left);
+                    if (right) rightPane.appendChild(right);
+                    body.appendChild(leftPane);
+                    body.appendChild(rightPane);
+                    section.appendChild(body);
+                });
+                sections.push(section);
+            });
+
+            var toolbar = document.createElement('div');
+            toolbar.className = 'overview-toolbar';
+            var tip = document.createElement('span');
+            tip.textContent = '工程情境驱动：五大项目阶段全部内容都在本页，可逐个折叠查看';
+            toolbar.appendChild(tip);
+            var links = document.createElement('span');
+            links.className = 'overview-links';
+            globalLinks.forEach(function(a) { links.appendChild(a); });
+            toolbar.appendChild(links);
+            var actions = document.createElement('span');
+            actions.innerHTML = '<button type="button" id="expandAll">全部展开</button><button type="button" id="collapseAll">全部折叠</button>';
+            toolbar.appendChild(actions);
+
+            content.innerHTML = '';
+            content.appendChild(toolbar);
+            sections.forEach(function(s) { content.appendChild(s); });
+
+            document.getElementById('expandAll').addEventListener('click', function() {
+                sections.forEach(function(s) { s.open = true; });
+            });
+            document.getElementById('collapseAll').addEventListener('click', function() {
+                sections.forEach(function(s) { s.open = false; });
+            });
+
+            // 时间线改为页内导航：展开并滚动到对应项目阶段
+            document.querySelectorAll('.timeline-item').forEach(function(item) {
+                item.addEventListener('click', function() {
+                    var n = this.getAttribute('data-stage');
+                    var section = document.getElementById('overview-stage-' + n);
+                    if (section) {
+                        section.open = true;
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', buildOverview);
+        } else {
+            buildOverview();
+        }
+    })();
+    </script>
 </body></html>

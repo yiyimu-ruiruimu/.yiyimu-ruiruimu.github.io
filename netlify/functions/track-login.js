@@ -17,14 +17,22 @@ exports.handler = async (event, context) => {
     // 从 Netlify Identity 获取当前登录用户（服务端验证，可信）
     const user = context.clientContext && context.clientContext.user;
 
+    // 未登录不记录：避免匿名请求产生"未知用户"脏数据或触发 blobs 权限错误
+    if (!user) {
+      return {
+        statusCode: 401,
+        body: JSON.stringify({ error: '未登录，不记录' })
+      };
+    }
+
     // 打开名为 logs 的账本
     const store = getStore('logs');
 
     // 组装这一条记录
     const entry = {
       type: 'login',
-      email: user ? user.email : '未知用户',
-      userId: user ? user.sub : null,
+      email: user.email,
+      userId: user.sub,
       time: new Date().toISOString(),
       ip: event.headers['client-ip'] || event.headers['x-forwarded-for'] || '未知',
       userAgent: event.headers['user-agent'] || '未知'

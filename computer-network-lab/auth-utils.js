@@ -102,8 +102,9 @@ async function trackLogin() {
   }
 }
 
-// 记录"操作行为"（在页面里调用：trackOperation('切换阶段', '阶段1-局域网')）
-async function trackOperation(action, target) {
+// 记录"操作行为"（在页面里调用：trackOperation('切换阶段', '阶段一-企业初创')）
+// page 缺省自动取当前页面路径，便于后台追溯操作发生在哪个页面
+async function trackOperation(action, target, page) {
   try {
     const token = await getToken();
     if (!token) return;
@@ -113,7 +114,11 @@ async function trackOperation(action, target) {
         'Authorization': 'Bearer ' + token,
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ action: action, target: target || '' })
+      body: JSON.stringify({
+        action: action,
+        target: target || '',
+        page: page || window.location.pathname
+      })
     });
   } catch (e) {
     console.warn('记录操作失败（不影响使用）:', e);
@@ -125,18 +130,43 @@ document.addEventListener('DOMContentLoaded', function() {
   initIdentity().then(identity => {
     if (!identity) return;
 
-    // 登录成功事件
+    // 登录成功事件：既打印也记入日志
     identity.on('login', (user) => {
       console.log('登录成功:', user.email);
+      trackOperation('登录平台', '', window.location.pathname);
     });
 
     // 退出登录事件
     identity.on('logout', () => {
       console.log('已退出登录');
+      trackOperation('退出登录', '', window.location.pathname);
       // 退出后跳回首页
       if (window.location.pathname.includes('/html/')) {
         window.location.href = '../index.html';
       }
+    });
+
+    // 自动埋点：用事件委托统一记录资源下载/视频/自测/分析入口的点击
+    // 链接可加 data-track 属性自定义动作名；否则按链接类型自动推断
+    document.addEventListener('click', function(e) {
+      const el = e.target.closest ? e.target.closest('a, button') : null;
+      if (!el || !identity.currentUser()) return;
+
+      // 认证动作由上面的 login/logout 事件单独记录，避免重复
+      if (/login\(|register\(|logout\(/.test(el.getAttribute('onclick') || '')) return;
+
+      const custom = el.getAttribute('data-track');
+      const href = el.getAttribute('href') || '';
+      const text = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+      if (!text && !href) return;
+
+      let action = '点击操作';
+      if (/\.mp4($|\?)/i.test(href)) action = '观看讲解视频';
+      else if (/\.(pkt|pka|docx|pptx|pdf)($|\?)/i.test(href)) action = '下载实验资源';
+      else if (/self-test/i.test(href) || /自测/.test(text)) action = '进入智能自测';
+      else if (/analysis/i.test(href)) action = '进入数据分析实验';
+
+      trackOperation(custom || action, text || href, window.location.pathname);
     });
   }).catch(error => {
     console.error('Identity 初始化失败:', error);

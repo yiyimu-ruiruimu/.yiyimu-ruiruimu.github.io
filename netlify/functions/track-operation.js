@@ -1,5 +1,5 @@
 // 记录"操作行为"的小程序
-// 学生在课程平台里做的关键操作（切换阶段、打开实验等）都会记一笔
+// 学生在课程平台里做的关键操作（切换阶段、打开资源、自测、登录/退出等）都会记一笔
 // 用户身份由 Netlify 服务端自动验证，无法伪造
 
 const { getStore } = require('@netlify/blobs');
@@ -32,6 +32,7 @@ exports.handler = async (event, context) => {
     }
     const action = (body.action || '未知操作').slice(0, 100);
     const target = (body.target || '').slice(0, 200);
+    const page = (body.page || '').slice(0, 200);
 
     // 打开账本
     const store = getStore('logs');
@@ -43,6 +44,7 @@ exports.handler = async (event, context) => {
       userId: user.sub,
       action: action,
       target: target,
+      page: page,
       time: new Date().toISOString(),
       ip: event.headers['client-ip'] || event.headers['x-forwarded-for'] || '未知'
     };

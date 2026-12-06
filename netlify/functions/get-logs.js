@@ -1,8 +1,9 @@
 // 管理员查账小程序
-// 只有管理员邮箱能调用，返回账本里的记录
-// 用法：GET /api/get-logs?type=login （查登录记录）
-//       GET /api/get-logs?type=operation （查操作记录）
-//       GET /api/get-logs （两种都查）
+// 只有管理员邮箱能调用，返回账本里的记录，并支持按账户筛选与按账户汇总
+// 用法：GET /api/get-logs                      返回全部 + 账户汇总
+//       GET /api/get-logs?email=xxx@...       只看某个账户的记录（汇总仍为全部账户）
+//       GET /api/get-logs?type=login          只看进入平台记录
+//       GET /api/get-logs?type=operation      只看操作记录
 
 const { getStore } = require('@netlify/blobs');
 
@@ -23,44 +24,75 @@ exports.handler = async (event, context) => {
       };
     }
 
-    const type = (event.queryStringParameters && event.queryStringParameters.type) || 'all';
+    const params = event.queryStringParameters || {};
+    const type = params.type || 'all';
+    const emailFilter = (params.email || '').trim().toLowerCase();
     const store = getStore('logs');
 
-    // 准备返回的日志
+    // 全量记录（用于汇总）与筛选后的明细（用于表格展示）
+    const allLoginLogs = [];
+    const allOperationLogs = [];
     const loginLogs = [];
     const operationLogs = [];
 
-    // 查登录记录
-    if (type === 'all' || type === 'login') {
-      const { blobs } = await store.list({ prefix: 'login/' });
-      for (const b of blobs.slice(0, MAX_ENTRIES)) {
-        try {
-          const data = await store.get(b.key, { type: 'json' });
-          if (data) loginLogs.push(data);
-        } catch (e) { /* 跳过坏数据 */ }
-      }
-      // 最新的排在最前面
-      loginLogs.sort((a, b) => new Date(b.time) - new Date(a.time));
+    function accept(email) {
+      return !emailFilter || String(email || '').toLowerCase() === emailFilter;
     }
 
-    // 查操作记录
-    if (type === 'all' || type === 'operation') {
-      const { blobs } = await store.list({ prefix: 'op/' });
-      for (const b of blobs.slice(0, MAX_ENTRIES)) {
+    // 读取指定前缀的日志：先按 key（时间戳开头）倒序取最新，再解析
+    async function loadLogs(prefix, allBucket, filteredBucket) {
+      const { blobs } = await store.list({ prefix: prefix });
+      const latest = blobs.slice().sort((a, b) => b.key.localeCompare(a.key)).slice(0, MAX_ENTRIES);
+      for (const b of latest) {
         try {
           const data = await store.get(b.key, { type: 'json' });
-          if (data) operationLogs.push(data);
+          if (!data) continue;
+          allBucket.push(data);
+          if (accept(data.email)) filteredBucket.push(data);
         } catch (e) { /* 跳过坏数据 */ }
       }
-      operationLogs.sort((a, b) => new Date(b.time) - new Date(a.time));
+      allBucket.sort((a, b) => new Date(b.time) - new Date(a.time));
+      filteredBucket.sort((a, b) => new Date(b.time) - new Date(a.time));
     }
+
+    if (type === 'all' || type === 'login') {
+      await loadLogs('login/', allLoginLogs, loginLogs);
+    }
+    if (type === 'all' || type === 'operation') {
+      await loadLogs('op/', allOperationLogs, operationLogs);
+    }
+
+    // 按账户汇总：进入次数、操作次数、最后活跃时间（基于全量记录）
+    const accounts = {};
+    function touch(email) {
+      const key = email || '未知用户';
+      if (!accounts[key]) {
+        accounts[key] = { email: key, loginCount: 0, operationCount: 0, lastActive: null };
+      }
+      return accounts[key];
+    }
+    allLoginLogs.forEach(function(l) {
+      const a = touch(l.email);
+      a.loginCount++;
+      if (!a.lastActive || new Date(l.time) > new Date(a.lastActive)) a.lastActive = l.time;
+    });
+    allOperationLogs.forEach(function(l) {
+      const a = touch(l.email);
+      a.operationCount++;
+      if (!a.lastActive || new Date(l.time) > new Date(a.lastActive)) a.lastActive = l.time;
+    });
+    const accountSummary = Object.keys(accounts)
+      .map(function(k) { return accounts[k]; })
+      .sort(function(a, b) { return new Date(b.lastActive || 0) - new Date(a.lastActive || 0); });
 
     return {
       statusCode: 200,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         loginLogs: loginLogs,
-        operationLogs: operationLogs
+        operationLogs: operationLogs,
+        accountSummary: accountSummary,
+        filterEmail: emailFilter || null
       })
     };
   } catch (error) {
