@@ -70,6 +70,14 @@
         </div>
         
         <div class="grid md:grid-cols-3 gap-8">
+            <!-- 局域网自测 -->
+            <div class="card bg-white rounded-xl shadow-md p-6" onclick="selectTest('lan')">
+                <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-network-wired"></i></div>
+                <h2 class="text-xl font-semibold mb-2">局域网自测</h2>
+                <p class="text-gray-600 mb-4">包含局域网基础、IP规划、交换机转发与故障排查等10道题目</p>
+                <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">开始测试</button>
+            </div>
+
             <!-- VLAN自测 -->
             <div class="card bg-white rounded-xl shadow-md p-6" onclick="selectTest('vlan')">
                 <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-sitemap"></i></div>
@@ -132,6 +140,14 @@
                 <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-stream"></i></div>   
                 <h2 class="text-xl font-semibold mb-2">数据流分析自测</h2>
                 <p class="text-gray-600 mb-4">包含协议封装、转发流程、故障排查等10道综合测试题</p>
+                <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">开始测试</button>
+            </div>
+
+            <!-- 综合实践自测 -->
+            <div class="card bg-white rounded-xl shadow-md p-6" onclick="selectTest('comprehensive')">
+                <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-project-diagram"></i></div>
+                <h2 class="text-xl font-semibold mb-2">综合实践自测</h2>
+                <p class="text-gray-600 mb-4">包含网络设计、VLAN/路由综合配置、NAT与故障排查等10道题目</p>
                 <button class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition">开始测试</button>
             </div>
         </div>
@@ -232,6 +248,7 @@
     <script>
         // 测试标题映射
         const testTitles = {
+            lan: "局域网自测",
             vlan: "VLAN自测",
             staticRoute: "静态路由自测",
             dynamicRoute: "动态路由自测",
@@ -239,7 +256,8 @@
             ppp:"PPP自测",
             appConfig:"应用配置自测",
             ACL:"ACL自测",
-            dataFlow: "数据流分析自测"
+            dataFlow: "数据流分析自测",
+            comprehensive: "综合实践自测"
         };
         
         // 当前测试状态
@@ -251,6 +269,78 @@
         
         // 题库数据
        const questionBanks = {
+        "lan": [
+            {
+                "type": "理论原理题",
+                "question": "局域网（LAN）的典型特征是？（  ）",
+                "options": ["覆盖范围小、通常为一个办公室或园区", "跨城市连接分支机构", "必须使用PPP协议", "只能通过路由器互联"],
+                "answer": "A",
+                "analysis": "局域网覆盖范围较小，通常局限于一间办公室、一栋楼或一个园区；跨城市属于广域网（WAN），PPP是广域网链路协议，局域网内主机通过交换机即可互联。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "交换机依据什么地址进行数据帧的转发？（  ）",
+                "options": ["IP地址", "MAC地址", "端口号", "域名"],
+                "answer": "B",
+                "analysis": "交换机工作在数据链路层，通过学习和维护MAC地址表，依据目的MAC地址决定从哪个接口转发数据帧；IP地址是路由器在网络层转发的依据。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "交换机收到一个未知目的MAC地址的帧时，会如何处理？（  ）",
+                "options": ["丢弃该帧", "向除入接口外的所有接口泛洪", "发送给路由器", "复制到所有接口包括入接口"],
+                "answer": "B",
+                "analysis": "当MAC地址表中没有目的地址时，交换机会向除接收接口以外的所有接口泛洪该帧，以期望目标设备回应后学习其MAC地址与端口的对应关系。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "IP地址192.168.1.10/24所在网段的网络地址是？（  ）",
+                "options": ["192.168.1.0", "192.168.1.10", "192.168.0.0", "192.168.1.255"],
+                "answer": "A",
+                "analysis": "/24表示子网掩码255.255.255.0，主机位为最后一个字节。将主机位清零得到网络地址192.168.1.0，广播地址为192.168.1.255。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "PC机访问同网段另一台PC时，首先需要获取对方的什么地址？（  ）",
+                "options": ["MAC地址", "网关IP", "DNS地址", "子网掩码"],
+                "answer": "A",
+                "analysis": "同网段通信不需要经过网关。主机先通过ARP广播获取目标IP对应的MAC地址，再封装成以太网帧由交换机转发，因此首先需要对方的MAC地址。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "在Cisco交换机上查看MAC地址表的命令是？（  ）",
+                "options": ["show mac address-table", "show arp", "show ip route", "show interfaces"],
+                "answer": "A",
+                "analysis": "`show mac address-table`用于查看交换机学习到的MAC地址与端口映射表；show arp查看的是ARP缓存（IP与MAC映射），show ip route查看路由表。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "在Cisco路由器接口下配置IP地址192.168.1.1/24的正确命令是？（  ）",
+                "options": ["ip address 192.168.1.1 255.255.255.0", "ip address 192.168.1.1/24", "address 192.168.1.1 255.255.255.0", "set ip 192.168.1.1 255.255.255.0"],
+                "answer": "A",
+                "analysis": "Cisco IOS接口配置IP地址需使用点分十进制掩码：`ip address <IP> <掩码>`。IOS传统配置不支持直接在接口下写/24前缀格式。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "配置完接口IP后，使其生效需要执行的命令是？（  ）",
+                "options": ["no shutdown", "shutdown", "reload", "write memory"],
+                "answer": "A",
+                "analysis": "Cisco路由器/交换机接口默认处于shutdown（关闭）状态，配置完IP后必须执行`no shutdown`启用接口；write memory仅用于保存配置，不会启用接口。"
+            },
+            {
+                "type": "故障排查题",
+                "question": "两台同网段PC无法互相ping通，排查时首先应检查？（  ）",
+                "options": ["物理链路与接口状态是否UP", "DNS服务器配置", "默认网关是否可达", "路由协议是否收敛"],
+                "answer": "A",
+                "analysis": "同网段通信不涉及网关、DNS和路由协议。应首先按OSI自下而上排查：网线是否插好、接口是否UP、IP地址是否在同一网段，再检查ARP与防火墙。"
+            },
+            {
+                "type": "故障排查题",
+                "question": "PC能ping通网关但无法访问外网，最可能的原因是？（  ）",
+                "options": ["网关路由器缺少到外网的默认路由", "交换机MAC表为空", "PC的IP地址配置错误", "网关接口shutdown"],
+                "answer": "A",
+                "analysis": "能ping通网关说明本地链路和IP配置正常；无法访问外网通常是网关路由器没有指向外网的默认路由（0.0.0.0/0）或NAT配置缺失。若接口shutdown则网关本身就ping不通。"
+            }
+        ],
         "vlan": [
             {
             "type": "理论考核题",
@@ -403,7 +493,7 @@
             },
             {
             "type": "配置命令考查题",
-            "question": "查看路由器静态路由配置的正确命令是（  ）",
+            "question": "查看路由器完整路由表（含静态、直连、动态路由）的正确命令是（  ）",
             "options": ["Router# show ip route static", "Router(config)# display ip route", "Router# show static route", "Router# show ip route"],
             "answer": "D",
             "analysis": "Cisco路由器查看所有路由（含静态、直连、动态）的命令是\"show ip route\"，静态路由条目会标记为\"S\"；A、C命令格式错误，B是华为设备命令，故选D。"
@@ -471,7 +561,7 @@
             "question": "RIP协议作为距离矢量路由协议，衡量路径开销的核心指标是（  ）",
             "options": ["带宽", "跳数", "延迟", "负载"],
             "answer": "B",
-            "analysis": "RIP协议以跳数作为路径开销的衡量标准，最大跳数限制为15跳（16跳视为不可达）；带宽、延迟、负载是OSPF等链路状态协议考量的指标，故选B。"
+            "analysis": "RIP协议以跳数作为路径开销的衡量标准，最大跳数限制为15跳（16跳视为不可达）；带宽是OSPF计算cost（开销）的依据，延迟与负载是EIGRP的度量组成，故选B。"
             },
             {
             "type": "理论考核题",
@@ -631,7 +721,7 @@
             },
             {
                 "type": "故障排查题",
-                "question": "以下哪项配置遗漏会导致单臂路由无法实现VLAN间互通？（  ）",
+                "question": "以下哪项配置遗漏不会导致单臂路由无法实现VLAN间互通？（  ）",
                 "options": ["交换机创建对应VLAN", "路由器子接口配置IP", "主机设置正确网关", "路由器配置静态路由"],
                 "answer": "D",
                 "analysis": "单臂路由通过子接口实现VLAN间通信，无需额外配置静态路由。"
@@ -661,7 +751,7 @@
             },
             {
                 "type": "配置命令题",
-                "question": "PPP的CHAP认证中，路由器作为被认证方时，配置本地用户名和密码的命令是？（  ）",
+                "question": "PPP的CHAP认证中，路由器作为认证方时，在全局模式配置本地用户名数据库的命令是？（  ）",
                 "options": ["ppp chap hostname [用户名] password [密码]", "username [用户名] password [密码]", "ppp chap password [密码]", "chap authentication [用户名] [密码]"],
                 "answer": "B",
                 "analysis": "CHAP认证需先在全局模式下用`username [对端用户名] password [密码]`配置本地凭证，与对端匹配。"
@@ -1002,7 +1092,79 @@
                 "answer": "A",
                 "analysis": "数据包已带VLAN10标签到达路由器，说明Trunk端口配置正常；未转发到VLAN20，核心是路由器未配置VLAN10或VLAN20的子接口（无网关IP）。"
             }
-        ], 
+        ],
+        "comprehensive": [
+            {
+                "type": "理论原理题",
+                "question": "综合网络设计中，VLAN划分的主要目的是？（  ）",
+                "options": ["提升链路带宽", "隔离广播域并按业务部门分组", "替代路由器的全部功能", "减少IP地址消耗"],
+                "answer": "B",
+                "analysis": "VLAN的核心价值是将一个物理局域网逻辑划分为多个广播域，可按部门隔离广播流量、提升安全性与可管理性；它不能增加物理带宽，也不能替代路由器的三层转发功能。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "企业网络中部署动态路由协议（如OSPF）的主要好处是？（  ）",
+                "options": ["配置比静态路由更简单", "网络拓扑变化时自动收敛更新路由", "完全不需要IP地址规划", "可替代交换机转发"],
+                "answer": "B",
+                "analysis": "动态路由协议通过邻居发现与路由计算，在拓扑变化时自动收敛并更新路由表，适合中大型复杂网络；静态路由需手工维护，无法自动适应变化。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "在酒店网络场景设计中，客人网络与前台办公网络应如何隔离？（  ）",
+                "options": ["使用不同VLAN并配置ACL限制互访", "统一为一个网段便于管理", "只靠SSID名称区分", "无需隔离"],
+                "answer": "A",
+                "analysis": "酒店场景应将客人区、办公区、服务器区划分为不同VLAN，并通过ACL控制访问权限：客人区仅能上网、禁止访问办公区与服务器区，以保障业务数据安全。"
+            },
+            {
+                "type": "理论原理题",
+                "question": "网络设计中添加NAT的主要作用是？（  ）",
+                "options": ["让私有地址内网访问互联网并隐藏内部结构", "加快交换机转发速度", "替代DNS解析域名", "增加VLAN数量"],
+                "answer": "A",
+                "analysis": "NAT将内部私有IP转换为公有IP，使内网多设备共享公网地址访问互联网，同时对外隐藏内部网络结构，提升安全性。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "在Cisco路由器上查看OSPF邻居状态的命令是？（  ）",
+                "options": ["show ip ospf neighbor", "show ospf route", "show ip route ospf", "debug ospf neighbor"],
+                "answer": "A",
+                "analysis": "`show ip ospf neighbor`用于查看OSPF邻居及其状态（如FULL/2WAY），是验证OSPF邻接关系是否建立的核心命令。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "查看路由器完整路由表的命令是？（  ）",
+                "options": ["show ip route", "show arp", "show mac address-table", "show running-config"],
+                "answer": "A",
+                "analysis": "`show ip route`显示完整路由表，包含直连、静态及动态路由条目；show arp查看IP-MAC映射，show mac address-table查看交换机MAC表。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "在交换机上将接口划入VLAN 10的正确配置序列是？（  ）",
+                "options": ["interface f0/1 → switchport mode access → switchport access vlan 10", "interface f0/1 → ip address 10.0.0.1 255.255.255.0", "vlan 10 → no shutdown", "interface f0/1 → switchport mode trunk"],
+                "answer": "A",
+                "analysis": "将接入端口划入VLAN需三步：进入接口、设为access模式、指定access vlan；配置IP是三层接口行为，trunk模式用于交换机互联而非接终端。"
+            },
+            {
+                "type": "配置命令题",
+                "question": "验证ACL是否已正确应用到接口，应使用的命令是？（  ）",
+                "options": ["show ip interface", "show access-lists", "show ip route", "show vlan brief"],
+                "answer": "A",
+                "analysis": "`show ip interface <接口>`可查看接口上应用的ACL及方向（in/out）；`show access-lists`查看ACL规则内容与命中次数，但不显示应用在哪个接口。"
+            },
+            {
+                "type": "故障排查题",
+                "question": "综合实践中，PC获取不到DHCP地址，排查思路正确的是？（  ）",
+                "options": ["先查物理链路与接口状态，再查DHCP地址池与中继配置", "直接重启所有设备", "只检查PC的浏览器设置", "无需排查，重新规划IP"],
+                "answer": "A",
+                "analysis": "DHCP故障应按层次排查：先确认链路与接口UP，再检查DHCP服务器地址池、作用域、租约及跨网段的中继代理配置，而不是盲目重启或重规划。"
+            },
+            {
+                "type": "故障排查题",
+                "question": "全网已配通但不同VLAN间仍无法通信，最应优先检查？（  ）",
+                "options": ["路由器子接口或三层网关配置及Trunk链路", "服务器操作系统版本", "网线颜色顺序", "PC的DNS后缀"],
+                "answer": "A",
+                "analysis": "不同VLAN间通信依赖三层网关：需检查路由器子接口（单臂路由）或三层交换机VLANIF是否配置IP、Trunk链路是否允许相应VLAN通过，以及PC网关指向是否正确。"
+            }
+        ]
         };
 
         // 页面控制函数
@@ -1010,6 +1172,20 @@
             currentTestType = testType;
             startTest();
         }
+
+        // 支持从平台各阶段直接跳转：?test=vlan 等，打开后只显示该任务的题目
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            var requested = params.get('test');
+            if (requested && questionBanks[requested]) {
+                // DOM 就绪后直接开始对应测试，跳过任务选择列表
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', function() { selectTest(requested); });
+                } else {
+                    selectTest(requested);
+                }
+            }
+        })();
         
         function startTest() {
             currentQuestionIndex = 0;

@@ -91,27 +91,29 @@
                 <!-- 修改1：标题替换并居中 -->
                 <h2>计算机网络智能实践教学平台</h2>
                 <div class="highlight">
-                    本平台以虚拟企业「极客科技有限公司」的网络建设为主线，采用<strong>工程情境驱动</strong>的教学方式：业务每扩展一次，网络就要相应调整，学生随之完成 IP 规划、交换机配置、VLAN 划分、路由互联、访问控制与故障诊断。原本分散在各章的知识点，由此落到同一套网络的建设过程中，每一项配置都有对应的业务理由。
+                    计算机网络智能实践教学平台是为网络技术学习者打造的沉浸式实践环境，旨在通过模拟企业网络演进历程，帮助学习者掌握局域网构建、虚拟局域网（VLAN）配置、网络互联及应用部署等核心技能。
                 </div>
-                <h3>平台内容 · 五大阶段</h3>
+                <h3>平台内容</h3>
                 <ul>
-                    <li><strong>阶段一 · 企业初创</strong>：一间办公室、几名员工，从零组建局域网——完成设备连接、IP 地址规划与交换机基础配置，让电脑互通。</li>
-                    <li><strong>阶段二 · 部门扩张</strong>：研发、市场、财务部门相继成立，网络需要隔离与业务支撑——掌握 VLAN 划分与跨交换机 VLAN 配置，并部署 DHCP、DNS、Web、FTP、Email 等应用服务。</li>
-                    <li><strong>阶段三 · 跨区域互联</strong>：总部与分支机构相距两地，网络需要跨越广域网——学习单臂路由、静态路由与 RIP/OSPF/BGP 动态路由，以及 PPP 广域网互联技术。</li>
-                    <li><strong>阶段四 · 安全防护</strong>：业务上云、远程办公带来安全风险——配置 ACL 访问控制、IPsec VPN 加密隧道与 NAT 地址转换，保护关键数据资产。</li>
-                    <li><strong>阶段五 · 智能运维</strong>：网络规模扩大、故障难以定位——借助 Wireshark 抓包与 Packet Tracer 数据流分析排查故障，并在 SOHO、酒店等真实场景完成综合设计与优化。</li>
+                    <li><strong>局域网阶段</strong>：学习基础局域网的搭建与设备连接原理</li>
+                    <li><strong>虚拟局域网阶段</strong>：掌握VLAN划分与跨交换机VLAN配置技术</li>
+                    <li><strong>网络互联阶段</strong>：深入理解单臂路由、静态路由及动态路由协议（RIP/OSPF/BGP）</li>
+                    <li><strong>PPP阶段</strong>：深入理解广域网互联核心技术PPP</li>
+                    <li><strong>应用配置阶段</strong>：学习网络应用服务的部署与调试</li>
+                    <li><strong>网络安全阶段</strong>：学习ACL和VPN技术的作用和工作原理</li>
+                    <li><strong>数据流分析阶段</strong>：学习Wireshark抓包与过滤技巧，解析协议栈封装流程，通过数据流转发分析定位网络故障</li>
+                    <li><strong>综合实践阶段</strong>：针对SOHO、酒店等应用情景，从网络组建、网络数据流分析两个层面进行综合训练</li>
                 </ul>
                 
                 <h3>平台目的</h3>
-                <p>平台按「基础任务 → 综合任务 → 工程任务 → 故障任务 → 开放任务」构建递进式任务链：从按步骤完成配置，到读懂需求自行设计拓扑，再到面对故障现象定位根源、仅给业务目标自主优化方案。同一套知识在不同阶段被反复调用，帮助学生从「会操作」逐步过渡到「会排错、会设计」，培养解决真实网络工程问题的能力。</p>
+                <p>通过渐进式的实践场景，将理论知识转化为实际操作能力，培养学习者分析和解决网络工程问题的能力，为从事网络设计、部署与维护工作奠定基础。</p>
                 
-                <!-- 按钮区域：根据登录状态动态显示 -->
+                <!-- 按钮区域：所有人均可直接进入实践平台，登录仅用于记录学习日志 -->
                 <div class="btn-container" id="loginArea">
-                    <!-- 默认显示加载中，JS 加载后自动替换 -->
-                    <span style="color: #a0aec0; font-size: 14px;">正在加载...</span>
+                    <a href="./html/main-page.html" class="start-practice-btn">开启实践之旅</a>
                 </div>
 
-                <!-- 用户信息显示区域（登录后显示） -->
+                <!-- 登录入口与用户信息（可选，不影响浏览） -->
                 <div id="userInfo" style="text-align: center; margin-top: 15px; font-size: 14px; color: #718096;"></div>
             </div>
         </div>
@@ -121,43 +123,33 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <!-- 登录工具脚本 -->
     <script src="./auth-utils.js"></script>
-    <!-- 登录状态判断脚本 -->
+    <!-- 登录状态仅用于展示入口与记录日志，不控制内容访问 -->
     <script>
     document.addEventListener('DOMContentLoaded', async function() {
         const identity = await initIdentity();
+        const userInfo = document.getElementById('userInfo');
         if (!identity) {
-            document.getElementById('loginArea').innerHTML = '<span style="color: #e53e3e;">认证服务加载失败，请刷新页面</span>';
+            userInfo.innerHTML = '<a href="#" onclick="login(); return false;">登录</a>（登录后可记录学习日志）';
             return;
         }
 
-        const loginArea = document.getElementById('loginArea');
-        const userInfo = document.getElementById('userInfo');
-
-        // 根据登录状态更新按钮
         function updateUI() {
             const user = identity.currentUser();
             if (user) {
-                // 已登录：显示欢迎语 + 开启实践按钮 + 退出按钮
-                loginArea.innerHTML =
-                    '<a href="./html/main-page.html" class="start-practice-btn">开启实践之旅</a>';
-                // 管理员额外显示"管理后台"入口
                 var adminLink = '';
                 if (user.email === '272989398@qq.com') {
                     adminLink = ' | <a href="./admin.html" style="color:#805ad5;">管理后台</a>';
                 }
                 userInfo.innerHTML =
-                    '欢迎，' + user.email +
+                    '欢迎，' + String(user.email).replace(/[&<>]/g, '') +
                     ' | <a href="#" onclick="logout(); return false;" style="color: #4299e1;">退出登录</a>' + adminLink;
             } else {
-                // 未登录：显示登录 + 注册按钮
-                loginArea.innerHTML =
-                    '<a href="#" class="start-practice-btn" onclick="login(); return false;">登录</a>' +
-                    '<a href="#" class="start-practice-btn" style="margin-left: 15px; background-color: #48bb78;" onclick="register(); return false;">注册</a>';
-                userInfo.innerHTML = '';
+                userInfo.innerHTML =
+                    '<a href="#" onclick="login(); return false;" style="color:#4299e1;">登录</a>' +
+                    ' / <a href="#" onclick="register(); return false;" style="color:#48bb78;">注册</a>（可选，用于记录学习日志）';
             }
         }
 
-        // 初始更新 + 监听登录/退出事件
         updateUI();
         identity.on('init', updateUI);
         identity.on('login', updateUI);

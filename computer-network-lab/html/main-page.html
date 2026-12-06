@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>计算机网络智能实践教学平台 - 极客科技有限公司网络演进</title>
     <style>
@@ -10,14 +10,14 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
         }
-        
+
         body {
             background-color: #f5f7fa;
             color: #333;
             line-height: 1.6;
             padding: 20px;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -26,25 +26,25 @@
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
             overflow: hidden;
         }
-        
+
         header {
             background: linear-gradient(135deg, #1a6bc4 0%, #0d4d9c 100%);
             color: white;
             padding: 30px 40px;
             text-align: center;
         }
-        
+
         h1 {
             font-size: 2.2rem;
             margin-bottom: 10px;
         }
-        
+
         .subtitle {
             font-size: 1.2rem;
             opacity: 0.9;
             font-weight: 300;
         }
-        
+
         .timeline {
             display: flex;
             justify-content: space-between;
@@ -53,7 +53,7 @@
             border-bottom: 1px solid #dde4ec;
             position: relative;
         }
-        
+
         .timeline-item {
             text-align: center;
             padding: 8px 15px;
@@ -65,17 +65,17 @@
             position: relative;
             z-index: 2;
         }
-        
+
         .timeline-item.active {
             background: #1a6bc4;
             color: white;
             box-shadow: 0 3px 8px rgba(26, 107, 196, 0.3);
         }
-        
+
         .timeline-item:hover:not(.active) {
             background: #d4e3f7;
         }
-        
+
         .timeline-progress {
             position: absolute;
             height: 4px;
@@ -86,12 +86,12 @@
             z-index: 1;
             transition: width 0.5s ease;
         }
-        
+
         .content {
             display: flex;
             min-height: 600px;
         }
-        
+
         .network-display {
             flex: 7;
             padding: 30px;
@@ -99,7 +99,7 @@
             position: relative;
             min-height: 500px;
         }
-        
+
         .explanation {
             flex: 5;
             padding: 30px;
@@ -107,37 +107,37 @@
             border-left: 1px solid #eaeef2;
             overflow-y: auto;
         }
-        
+
         .network-stage {
             display: none;
             animation: fadeIn 0.5s ease;
         }
-        
+
         .network-stage.active {
             display: block;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-        
+
         h2 {
             color: #1a6bc4;
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 2px solid #eaeef2;
         }
-        
+
         h3 {
             color: #2c3e50;
             margin: 25px 0 15px;
         }
-        
+
         p {
             margin-bottom: 15px;
         }
-        
+
         .highlight {
             background: #e8f4ff;
             padding: 15px;
@@ -145,7 +145,7 @@
             border-left: 4px solid #1a6bc4;
             margin: 20px 0;
         }
-        
+
         .concept-box {
             background: #f0f7ff;
             border: 1px solid #c2dcff;
@@ -153,7 +153,7 @@
             padding: 15px;
             margin: 15px 0;
         }
-        
+
         .concept-title {
             font-weight: bold;
             color: #1a6bc4;
@@ -161,12 +161,12 @@
             display: flex;
             align-items: center;
         }
-        
+
         .concept-title i {
             margin-right: 8px;
             font-size: 1.2em;
         }
-        
+
         .nav-buttons {
             display: flex;
             justify-content: space-between;
@@ -174,7 +174,7 @@
             border-top: 1px solid #eaeef2;
             background: #f9fbfd;
         }
-        
+
         button {
             padding: 12px 25px;
             border: none;
@@ -184,26 +184,26 @@
             transition: all 0.3s;
             font-size: 1rem;
         }
-        
+
         .btn-prev {
             background: #eef2f7;
             color: #5a6c7d;
         }
-        
+
         .btn-prev:hover {
             background: #dfe6ee;
         }
-        
+
         .btn-next {
             background: #1a6bc4;
             color: white;
         }
-        
+
         .btn-next:hover {
             background: #1559a3;
             box-shadow: 0 4px 8px rgba(26, 107, 196, 0.3);
         }
-        
+
         /* 网络拓扑图样式 */
         .network-topology {
             position: relative;
@@ -213,7 +213,7 @@
             border-radius: 8px;
             margin: 20px 0;
         }
-        
+
         .node {
             position: absolute;
             width: 70px;
@@ -230,25 +230,25 @@
             transition: all 0.3s;
             z-index: 2;
         }
-        
+
         .node:hover {
             transform: scale(1.05);
             box-shadow: 0 5px 12px rgba(0,0,0,0.15);
             z-index: 10;
         }
-        
+
         .node-pc {
             background: #e1f5fe;
             border: 2px solid #4fc3f7;
             color: #0277bd;
         }
-        
+
         .node-server {
             background: #f3e5f5;
             border: 2px solid #ba68c8;
             color: #7b1fa2;
         }
-        
+
         .node-switch {
             background: #e8f5e9;
             border: 2px solid #66bb6a;
@@ -257,7 +257,7 @@
             height: 60px;
             border-radius: 50%;
         }
-        
+
         .node-router {
             background: #fff3e0;
             border: 2px solid #ffb74d;
@@ -265,7 +265,7 @@
             width: 80px;
             height: 50px;
         }
-        
+
         .node-cloud {
             background: #fce4ec;
             border: 2px solid #f06292;
@@ -274,26 +274,26 @@
             height: 60px;
             border-radius: 20px;
         }
-        
+
         .connection {
             position: absolute;
             background: #78909c;
             z-index: 1;
         }
-        
+
         .connection-horizontal {
             height: 3px;
         }
-        
+
         .connection-vertical {
             width: 3px;
         }
-        
+
         .connection-diagonal {
             height: 3px;
             transform-origin: 0 0;
         }
-        
+
         .protocol-badge {
             position: absolute;
             background: #ff5722;
@@ -304,7 +304,7 @@
             font-weight: bold;
             z-index: 5;
         }
-        
+
         .network-label {
             position: absolute;
             background: rgba(255,255,255,0.9);
@@ -315,14 +315,14 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
             z-index: 3;
         }
-        
+
         .lan {
             position: absolute;
             border: 2px dashed #1a6bc4;
             border-radius: 8px;
             background: rgba(26, 107, 196, 0.05);
         }
-        
+
         .lan-label {
             position: absolute;
             top: -25px;
@@ -334,14 +334,14 @@
             font-size: 0.8rem;
             font-weight: bold;
         }
-        
+
         .as-box {
             position: absolute;
             border: 3px solid #7e57c2;
             border-radius: 10px;
             background: rgba(126, 87, 194, 0.05);
         }
-        
+
         .as-label {
             position: absolute;
             top: -20px;
@@ -353,16 +353,16 @@
             font-size: 0.8rem;
             font-weight: bold;
         }
-        
+
         .stage-explanation {
             display: none;
         }
-        
+
         .stage-explanation.active {
             display: block;
             animation: fadeIn 0.5s ease;
         }
-        
+
         .info-link {
             color: #1a6bc4;
             text-decoration: none;
@@ -371,16 +371,16 @@
             align-items: center;
             margin: 5px 0;
         }
-        
+
         .info-link:hover {
             text-decoration: underline;
         }
-        
+
         .info-link::before {
             content: "🔗";
             margin-right: 5px;
         }
-        
+
         .command-example {
             background: #2c3e50;
             color: #ecf0f1;
@@ -390,76 +390,76 @@
             margin: 10px 0;
             overflow-x: auto;
         }
-        
+
         .protocol-comparison {
             display: flex;
             gap: 15px;
             margin: 20px 0;
         }
-        
+
         .protocol-card {
             flex: 1;
             border-radius: 8px;
             padding: 15px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         }
-        
+
         .protocol-card.rip {
             border-top: 4px solid #e74c3c;
             background: #fdedec;
         }
-        
+
         .protocol-card.ospf {
             border-top: 4px solid #27ae60;
             background: #eafaf1;
         }
-        
+
         .protocol-card h4 {
             margin-bottom: 10px;
             display: flex;
             align-items: center;
         }
-        
+
         .protocol-card.rip h4 {
             color: #e74c3c;
         }
-        
+
         .protocol-card.ospf h4 {
             color: #27ae60;
         }
-        
+
         /* 路由表样式 */
         .routing-table-container {
             margin: 20px 0;
             overflow-x: auto;
         }
-        
+
         .routing-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.9rem;
         }
-        
+
         .routing-table th {
             background: #1a6bc4;
             color: white;
             padding: 10px;
             text-align: left;
         }
-        
+
         .routing-table td {
             padding: 8px 10px;
             border-bottom: 1px solid #eaeef2;
         }
-        
+
         .routing-table tr:nth-child(even) {
             background: #f5f9ff;
         }
-        
+
         .routing-table tr:hover {
             background: #e8f4ff;
         }
-        
+
         .interface-ip {
             position: absolute;
             font-size: 0.7rem;
@@ -470,31 +470,31 @@
             padding: 2px 4px;
             border-radius: 3px;
         }
-        
+
         .interface-ip.left {
             left: -70px;
             top: 50%;
             transform: translateY(-50%);
         }
-        
+
         .interface-ip.right {
             right: -70px;
             top: 50%;
             transform: translateY(-50%);
         }
-        
+
         .interface-ip.top {
             top: -30px;
             left: 50%;
             transform: translateX(-50%);
         }
-        
+
         .interface-ip.bottom {
             bottom: -30px;
             left: 50%;
             transform: translateX(-50%);
         }
-        
+
         .command-display {
             background: #f8f9fa;
             border: 1px solid #dee2e6;
@@ -502,12 +502,12 @@
             padding: 15px;
             margin-top: 20px;
         }
-        
+
         .command-display h4 {
             color: #1a6bc4;
             margin-bottom: 10px;
         }
-        
+
         .connection-label {
             position: absolute;
             font-size: 0.7rem;
@@ -518,13 +518,13 @@
             border-radius: 3px;
             z-index: 4;
         }
-        
+
         .node-info {
             font-size: 0.7rem;
             margin-top: 3px;
             color: #555;
         }
-        
+
         /* 自测链接样式 */
         .self-test-link {
             display: inline-block;
@@ -537,18 +537,18 @@
             font-weight: 500;
             transition: all 0.3s;
         }
-        
+
         .self-test-link:hover {
             background-color: #1559a3;
             text-decoration: none;
             box-shadow: 0 3px 8px rgba(26, 107, 196, 0.3);
         }
-        
+
         .self-test-link::before {
             content: "📝";
             margin-right: 8px;
         }
- 
+
         /* 开启实践旅程按钮样式 */
         .start-practice-btn {
             margin-top: 30px;
@@ -738,136 +738,132 @@
                 margin-bottom: 10px;
                 line-height: 1.6;
             }
-    /* ===== 折叠全览模式：所有阶段同页展示，按阶段折叠 ===== */
+    /* ===== 阶段切换模式：一次只显示当前阶段 ===== */
     .timeline { position: sticky; top: 0; z-index: 40; flex-wrap: wrap; gap: 4px; }
     .overview-toolbar {
         display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
         padding: 12px 30px; background: #f7fafc; border-bottom: 1px solid #e2e8f0; font-size: 14px; color: #4a5568;
     }
-    .overview-toolbar button {
-        background: #fff; color: #1a6bc4; border: 1px solid #c2d1e0; border-radius: 5px;
-        padding: 6px 14px; margin-left: 8px; cursor: pointer; font-size: 13px;
-    }
-    .overview-toolbar button:hover { background: #ebf4ff; }
     .overview-links a { margin-right: 18px; }
-    .overview-section {
-        border: 1px solid #dde4ec; border-radius: 10px; margin: 18px 30px;
-        overflow: hidden; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.04); scroll-margin-top: 70px;
-    }
-    .overview-section > summary {
-        cursor: pointer; list-style: none; padding: 14px 20px; font-size: 17px; font-weight: 600;
-        color: #1a6bc4; background: #eef4fb; display: flex; justify-content: space-between; align-items: center;
-    }
-    .overview-section > summary::-webkit-details-marker { display: none; }
-    .overview-section[open] > summary { border-bottom: 1px solid #dde4ec; }
-    .overview-section > summary::before { content: '▸ '; margin-right: 6px; }
-    .overview-section[open] > summary::before { content: '▾ '; }
-    .sum-tip { font-size: 12px; font-weight: 400; color: #718096; }
-    .phase-intro {
-        margin: 0; padding: 14px 20px; background: #f0f7ff; color: #2c4a6b;
-        font-size: 14px; line-height: 1.7; border-bottom: 1px solid #d6e6fa;
-    }
-    .phase-intro strong { color: #1a6bc4; }
+    .overview-section { display: none; }
+    .overview-section.active { display: block; }
     .overview-body { display: grid; grid-template-columns: 7fr 5fr; }
-    .overview-section > .overview-body:nth-of-type(2) { border-top: 1px dashed #cbd5e0; }
+    .overview-body.single-column { grid-template-columns: 1fr; }
     .pane-left { padding: 20px; background: #f9fbfd; min-width: 0; }
     .pane-right { padding: 20px; border-left: 1px solid #eaeef2; min-width: 0; }
-    /* 全览模式：强制显示所有阶段与子阶段内容 */
-    body.overview-mode .network-stage,
-    body.overview-mode .exp-stage,
-    body.overview-mode .substage,
-    body.overview-mode .exp-substage,
-    body.overview-mode .dynamic-content,
-    body.overview-mode .exp-dynamic,
-    body.overview-mode .app-content { display: block !important; animation: none !important; }
-    body.overview-mode .content { display: block; min-height: 0; }
-    body.overview-mode .container { overflow: visible; } /* 否则时间线 sticky 吸顶失效 */
-    body.overview-mode .nav-buttons { display: none; }
-    body.overview-mode .substage-btn,
-    body.overview-mode .dynamic-btn { display: none !important; }
-    body.overview-mode .explanation { border-left: none; overflow: visible; }
+    /* 从右侧搬到左侧的标题/背景/问题导入/模块导航 */
+    .stage-head { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #dde4ec; }
+    .stage-head h2 { color: #1a6bc4; font-size: 1.6rem; margin: 0 0 12px; }
+    .stage-head p { color: #4a5568; margin: 8px 0; line-height: 1.7; }
+    .stage-head .highlight { border-left: 4px solid #1a6bc4; background: #f0f7ff; padding: 12px 16px; border-radius: 4px; margin: 10px 0; }
+    .stage-head .substage-btn { padding: 6px 15px; margin-right: 10px; margin-bottom: 6px; background: #eef2f7; color: #5a6c7d; border: none; border-radius: 4px; cursor: pointer; }
+    .stage-head .substage-btn.active { background: #1a6bc4; color: #fff; }
+    .stage-head .start-practice-btn { margin: 6px 12px 6px 0; }
+    .stage-self-test {
+        display: inline-block; margin: 10px 0 2px; padding: 9px 18px;
+        background: #48bb78; color: #fff; border-radius: 6px; text-decoration: none;
+        font-size: 14px; font-weight: 500;
+    }
+    .stage-self-test:hover { background: #38a169; color: #fff; }
+    /* 当前阶段内：技术阶段与子阶段正常显示（保留子阶段按钮切换） */
+    body.phase-mode .overview-section.active .network-stage,
+    body.phase-mode .overview-section.active .exp-stage { display: block !important; animation: none !important; }
+    body.phase-mode .substage,
+    body.phase-mode .exp-substage,
+    body.phase-mode .dynamic-content,
+    body.phase-mode .exp-dynamic,
+    body.phase-mode .app-content { display: none; }
+    body.phase-mode .substage.active,
+    body.phase-mode .exp-substage.active,
+    body.phase-mode .dynamic-content.active,
+    body.phase-mode .exp-dynamic.active,
+    body.phase-mode .app-content.active { display: block !important; animation: none !important; }
+    body.phase-mode .content { display: block; min-height: 0; }
+    body.phase-mode .container { overflow: visible; }
+    body.phase-mode .nav-buttons { display: none; }
+    body.phase-mode .explanation { border-left: none; overflow: visible; }
     @media (max-width: 900px) {
         .overview-body { grid-template-columns: 1fr; }
         .pane-right { border-left: none; border-top: 1px solid #eaeef2; }
-        .overview-section { margin: 14px; }
     }
     </style>
 
 
 </head>
 <body>
-    <!-- 登录拦截：未登录自动跳回首页 -->
+    <!-- 所有人均可直接浏览实践内容；登录仅用于记录学习日志 -->
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="../auth-utils.js"></script>
     <script>
     (async function() {
-        // 本地预览（localhost / 127.0.0.1）跳过登录拦截，方便查看界面；线上仍强制登录
-        if (['localhost', '127.0.0.1'].indexOf(window.location.hostname) !== -1) return;
         const identity = await initIdentity();
         if (!identity) return;
         const user = identity.currentUser();
-        if (!user) {
-            alert('请先登录后再进入实践平台');
-            window.location.href = '../index.html';
-            return;
-        }
 
-        // ===== 记账：进入平台（相当于考勤打卡） =====
-        trackLogin();
+        // ===== 记账：进入平台（登录用户才记录，相当于考勤打卡） =====
+        if (user) trackLogin();
 
         // ===== 记账：切换学习阶段（点击上方时间线时记录） =====
         document.addEventListener('click', function(e) {
             var item = e.target.closest ? e.target.closest('.timeline-item') : null;
-            if (item) {
+            if (item && identity.currentUser()) {
                 trackOperation('切换学习阶段', item.textContent.trim());
             }
         });
 
-        // 在 header 右上角显示用户信息（页面加载后执行）
-        function showUserInfo() {
+        // 在 header 右上角显示用户信息；未登录时显示可选登录入口
+        function showUserBar() {
             var existing = document.getElementById('userBar');
             if (existing) return;
             var u = identity.currentUser();
-            if (!u) return;
             var bar = document.createElement('div');
             bar.id = 'userBar';
             bar.style.cssText = 'position:fixed;top:10px;right:15px;z-index:9999;background:#fff;padding:8px 16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.12);font-size:14px;color:#333;';
-            bar.innerHTML = '当前用户：' + u.email + ' | <a href="#" onclick="logout(); return false;" style="color:#e53e3e;">退出</a>';
+            if (u) {
+                bar.innerHTML = '当前用户：' + String(u.email).replace(/[&<>]/g, '') +
+                    ' | <a href="#" onclick="logout(); return false;" style="color:#e53e3e;">退出</a>';
+            } else {
+                bar.innerHTML = '<a href="#" onclick="login(); return false;" style="color:#2b6cb0;">登录</a>' +
+                    ' / <a href="#" onclick="register(); return false;" style="color:#38a169;">注册</a>（可选）';
+            }
             document.body.appendChild(bar);
         }
-        // DOM 加载后显示用户栏
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', showUserInfo);
+            document.addEventListener('DOMContentLoaded', showUserBar);
         } else {
-            showUserInfo();
+            showUserBar();
         }
-        identity.on('logout', function() {
-            window.location.href = '../index.html';
-        });
+        identity.on('login', showUserBar);
+        identity.on('logout', showUserBar);
     })();
     </script>
 
     <div class="container">
         <header>
             <h1>计算机网络智能实践教学平台</h1>
-            <div class="subtitle">极客科技有限公司网络建设 · 五大项目阶段（工程情境驱动）</div>
+            <div class="subtitle">极客科技有限公司网络演进历程</div>
         </header>
 
 
         <div class="timeline">
             <div class="timeline-progress" id="timelineProgress" style="width: 0%;"></div>
-            <div class="timeline-item" data-stage="1">项目一 · 企业初创</div>
-            <div class="timeline-item" data-stage="2">项目二 · 部门扩张</div>
-            <div class="timeline-item" data-stage="3">项目三 · 跨区域互联</div>
-            <div class="timeline-item" data-stage="4">项目四 · 安全防护</div>
-            <div class="timeline-item" data-stage="5">项目五 · 智能运维</div>
+            <div class="timeline-item" data-stage="1">局域网</div>
+            <div class="timeline-item" data-stage="2">虚拟局域网</div>
+            <div class="timeline-item" data-stage="3">网络互联</div>
+            <div class="timeline-item" data-stage="4">广域网PPP</div>
+            <div class="timeline-item" data-stage="5">应用配置</div>
+            <!-- 新增网络安全时间线项 -->
+            <div class="timeline-item" data-stage="6">网络安全</div>
+            <div class="timeline-item" data-stage="7">数据流分析</div>
+            <div class="timeline-item" data-stage="8">综合实践</div> <!-- 确保此项存在 -->
+
         </div>
-        
+
         <div class="content">
             <div class="network-display">
                 <!-- 智能答疑助手链接（所有阶段可见） -->
                 <a href="https://yuanqi.tencent.com/webim/#/chat/OFcrDA?appid=2002290233735774592&experience=true" class="info-link" target="_blank" style="position: relative; z-index: 10; display: inline-block; margin-bottom: 15px;">
-                    智能助教（所有阶段通用）</a>             
+                    智能助教（所有阶段通用）</a>
 
                 <!-- 添加阶段1自测链接 -->
                 <a href="./self-test-page.html" class="self-test-link" target="_blank">智能自测</a>
@@ -879,7 +875,7 @@
                         <!-- 嵌入自定义图片 -->
                          <img src="./fig/bjlan.png" alt="阶段一网络拓扑图" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
-                           
+
                     <a href="./operation_tutorial_video/sigle_lan.mp4" class="info-link" target="_blank">点击查看阶段一配置讲解</a>
                 </div>
 
@@ -890,7 +886,7 @@
                     </div>
                     <a href="./pkt/vlan.pkt" class="info-link" target="_blank">点击下载VLAN配置拓扑</a>
                     <a href="./operation_tutorial_video/VLAN_config_and_test.mp4" class="info-link" target="_blank">点击查看VLAN配置讲解</a>
-                    
+
                     <div class="command-display">
                         <h4>VLAN配置命令</h4>
                         <div class="command-comment">// 创建VLAN并命名</div>
@@ -904,13 +900,13 @@
                         <div class="command-example">Switch(config): vlan 30</div>
                         <div class="command-example">Switch(config-vlan): name shichangbu</div>
                         <div class="command-example">Switch(config-vlan): exit</div>
-                        
+
                         <div class="command-comment">// 将接口划分到VLAN（接入模式）</div>
                         <div class="command-example">Switch(config): interface fastethernet 0/1</div>
                         <div class="command-example">Switch(config-if): switchport mode access</div>
                         <div class="command-example">Switch(config-if): switchport access vlan 10</div>
                         <div class="command-example">Switch(config-if): exit</div>
-                        
+
                         <div class="command-comment">// 配置中继链路（交换机互联接口）</div>
                         <div class="command-example">Switch(config): interface fastethernet 0/24</div>
                         <div class="command-example">Switch(config-if): switchport mode trunk</div>
@@ -923,10 +919,10 @@
 
                     <!-- 3.1 单臂路由（原stage1.8内容） -->
                     <div class="substage active" id="substage3.1">
-                                                                                      
+
                         <div class="highlight">
                                 <p><strong>问题导入：</strong> "划分VLAN后，不同部门（不同VLAN）的电脑的设备仍然需要相互通信（如研发部需要访问财务部服务器），如何让不同VLAN的设备跨网通信呢？"</p>
-                                <p><strong>答案：</strong>"配置单臂路由"</p> 
+                                <p><strong>答案：</strong>"配置单臂路由"</p>
                         </div>
 
                         <div class="concept-box">
@@ -937,20 +933,20 @@
                         <div class="network-topology" id="topology3.1">
 
                             <!-- 粘贴原单臂路由的拓扑图代码（如<img>标签） -->
-                            <img src="./fig/single_arm_routing.png" alt="单臂路由拓扑图" style="max-width: 100%; max-height: 100%; object-fit: contain;">                              
+                            <img src="./fig/single_arm_routing.png" alt="单臂路由拓扑图" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                         </div>
-                     
+
                         <!-- 粘贴原单臂路由的链接和配置命令 -->
                         <a href="./pkt/single_arm.pkt" class="info-link">点击下载单臂路由配置拓扑</a>
                         <a href="./operation_tutorial_video/single_arm_config.mp4" class="info-link" target="_blank">点击查看单臂路由配置讲解</a>
                         <a href="./operation_tutorial_video/single_arm_connectivity_test.mp4" class="info-link" target="_blank">点击查看单臂路由连通性测试讲解</a>
-                      
+
                     </div>
 
                     <!-- 3.2 静态路由（原stage2内容） -->
                     <div class="substage" id="substage3.2">
-                        <div>    
-                                
+                        <div>
+
                                 <div class="highlight">
                                     <p><strong>问题导入：</strong> "随着公司的发展，极客公司在总部的基础上，创办了分部，总部和分部分属两个网络，如何实现两个网络的互连互通呢?"</p>
                                     <div class="concept-title">⚙️ 答案：路由转发</div>
@@ -962,7 +958,7 @@
                                 </div>
                         </div>
                         <div class="network-topology" id="topology3.2">
-                           
+
                             <!-- 粘贴原静态路由的拓扑图代码 -->
                             <img src="./fig/static_routing.png" alt="静态路由拓扑图" style="max-width: 100%; max-height: 120%; object-fit: contain;">
 
@@ -970,22 +966,22 @@
                         <!-- 粘贴原静态路由的链接和配置命令 -->
                         <a href="./pkt/static_routing.pkt" class="info-link">点击下载静态路由配置拓扑</a>
 
-                        
+
                         <div class="command-display">
                             <h4>静态路由配置命令</h4>
                             <div class="command-comment">// 总部路由器配置去往上海网络的静态路由</div>
                             <div class="command-example">Router0: conf t</div>
                             <div class="command-example">Router0(config): ip route 192.168.2.0 255.255.255.0 20.0.0.2</div>
-                            
+
                             <div class="command-comment">// 分部路由器配置去往北京网络的静态路由</div>
                             <div class="command-example">Router1: conf t</div>
                             <div class="command-example">Router1(config): ip route 192.168.1.0 255.255.255.0 20.0.0.1</div>
-                            
+
                             <div class="command-comment">// 配置默认路由（所有未知网络都发往指定网关）</div>
                             <div class="command-example">Router1(config): ip route 0.0.0.0 0.0.0.0 20.0.0.1</div>
                         </div>
 
-                        <a href="./operation_tutorial_video/router_interface_config.mp4" class="info-link" target="_blank">点击查看路由接口配置讲解</a>                        
+                        <a href="./operation_tutorial_video/router_interface_config.mp4" class="info-link" target="_blank">点击查看路由接口配置讲解</a>
                         <a href="./operation_tutorial_video/static_routing.mp4" class="info-link" target="_blank">点击查看静态路由配置讲解</a>
                         <a href="./homework/routing_config_and_static_routing.docx" class="info-link">点击下载静态路由实验作业指导书</a>
                         <a href="./homework/report_model_static_routing.docx" class="info-link">点击下载静态路由实验报告模板</a>
@@ -998,18 +994,18 @@
                         <!-- 动态路由子项按钮 -->
                         <!-- 动态路由协议 说明 -->
                         <div>
-                                                   
+
                             <div class="highlight">
                                 <p><strong>问题导入：</strong> "公司规模进一步扩大，增加了多个分部，网络拓扑变得复杂，链路增减成为常态。手动维护路由表已不现实。怎么办？"</p>
                                 <div class="concept-title">🔄 答案：动态路由协议</div>
                                 <p>路由器通过运行路由协议自动交换路由信息，计算并维护路由表。</p>
                                 <p><strong>分类：</strong>"根据作用范围的不同，分为内部网关协议（IGP)和外部网关协议(EGP)"</p>
-                                                    
+
                             </div>
 
                         </div>
-                        
-                        
+
+
                         <!-- IGP内容（原stage4：内部网关协议） -->
                         <div class="dynamic-content active" id="igp-content">
                             <div class="network-topology" id="topology-igp">
@@ -1029,7 +1025,6 @@
                                 <div class="command-comment">// 宣告直连网络（仅需宣告主网络号）</div>
                                 <div class="command-example">BJ-路由器: network 192.168.1.0</div>
                                 <div class="command-example">BJ-路由器: network 20.0.0.0</div>
-                                <div class="command-example">BJ-路由器: network 20.0.1.0</div>
                             </div>
                             <div class="highlight">
                                 <a href="./operation_tutorial_video/RIP_config.mp4" class="info-link" target="_blank">点击查看RIP动态路由协议配置讲解</a>
@@ -1038,7 +1033,7 @@
                             <div class="command-display">
                                 <h4>OSPF协议配置命令</h4>
                                 <div class="command-comment">// 进入全局配置模式</div>
-                                <div class="command-example">BJ-路由器: conf t</div>                            
+                                <div class="command-example">BJ-路由器: conf t</div>
                                 <div class="command-comment">// 进入OSPF进程（进程号仅本地有效，可自定义）</div>
                                 <div class="command-example">BJ-路由器: router ospf 100</div>
                                 <div class="command-comment">// 配置路由器ID（可选，建议手动指定以避免冲突）</div>
@@ -1048,13 +1043,13 @@
                                 <div class="command-example">BJ-路由器: network 20.0.0.0 0.0.0.3 area 0</div>
                             </div>
                             <div class="highlight">
-                                <a href="./operation_tutorial_video/OSPF_config_and_connectivity_test.mp4" class="info-link" target="_blank">点击查看OSPF动态路由协议配置讲解</a>      
- 
+                                <a href="./operation_tutorial_video/OSPF_config_and_connectivity_test.mp4" class="info-link" target="_blank">点击查看OSPF动态路由协议配置讲解</a>
+
                             </div>
 
 
                         </div>
-                        
+
                         <!-- EGP内容（原stage5：外部网关协议） -->
                         <div class="dynamic-content" id="egp-content">
                             <div class="network-topology" id="topology-egp">
@@ -1063,46 +1058,46 @@
                                 <!-- AS区域框 -->
                                 <rect x="50" y="100" width="250" height="200" stroke="#4285F4" stroke-width="2" stroke-dasharray="5,3" fill="none"></rect>
                                 <rect x="380" y="100" width="250" height="200" stroke="#34A853" stroke-width="2" stroke-dasharray="5,3" fill="none"></rect>
-                                
+
                                 <!-- AS区域标题 -->
                                 <text x="175" y="90" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">AS 100（北京核心区）</text>
                                 <text x="505" y="90" font-family="Arial" font-size="14" text-anchor="middle" fill="#333">AS 200（上海分区）</text>
-                                
+
                                 <!-- 路由器（矩形表示） -->
                                 <!-- AS 100（北京） -->
                                 <rect x="100" y="150" width="80" height="40" rx="5" fill="#e8f0fe" stroke="#4285F4" stroke-width="2"></rect>
                                 <text x="140" y="175" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">BJ-Core</text>
                                 <text x="140" y="195" font-family="Arial" font-size="10" text-anchor="middle" fill="#666">核心路由器</text>
-                                
+
                                 <rect x="100" y="250" width="80" height="40" rx="5" fill="#e8f0fe" stroke="#4285F4" stroke-width="2"></rect>
                                 <text x="140" y="275" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">BJ-Edge</text>
                                 <text x="140" y="295" font-family="Arial" font-size="10" text-anchor="middle" fill="#666">边界路由器</text>
-                                
+
                                 <!-- AS 200（上海） -->
                                 <rect x="500" y="150" width="80" height="40" rx="5" fill="#e6f4ea" stroke="#34A853" stroke-width="2"></rect>
                                 <text x="540" y="175" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">SH-Core</text>
                                 <text x="540" y="195" font-family="Arial" font-size="10" text-anchor="middle" fill="#666">核心路由器</text>
-                                
+
                                 <rect x="500" y="250" width="80" height="40" rx="5" fill="#e6f4ea" stroke="#34A853" stroke-width="2"></rect>
                                 <text x="540" y="275" font-family="Arial" font-size="12" text-anchor="middle" fill="#333">SH-Edge</text>
                                 <text x="540" y="295" font-family="Arial" font-size="10" text-anchor="middle" fill="#666">边界路由器</text>
-                                
+
                                 <!-- 链路（直线） -->
                                 <!-- AS 100内部IBGP -->
                                 <line x1="140" y1="190" x2="140" y2="250" stroke="#333" stroke-width="2"></line>
                                 <text x="150" y="220" font-family="Arial" font-size="10" fill="#333">IBGP</text>
                                 <text x="120" y="220" font-family="Arial" font-size="10" fill="#666">192.168.1.0/24</text>
-                                
+
                                 <!-- AS 200内部IBGP -->
                                 <line x1="540" y1="190" x2="540" y2="250" stroke="#333" stroke-width="2"></line>
                                 <text x="550" y="220" font-family="Arial" font-size="10" fill="#333">IBGP</text>
                                 <text x="520" y="220" font-family="Arial" font-size="10" fill="#666">192.168.2.0/24</text>
-                                
+
                                 <!-- AS 100-AS 200 EBGP（跨AS核心链路） -->
                                 <line x1="180" y1="270" x2="500" y2="270" stroke="#ea4335" stroke-width="2"></line>
                                 <text x="340" y="265" font-family="Arial" font-size="11" fill="#ea4335" font-weight="bold">EBGP（跨AS互联）</text>
                                 <text x="340" y="285" font-family="Arial" font-size="10" fill="#666">10.0.0.0/30</text>
-                                
+
                                 <!-- 接口IP标注 -->
                                 <text x="185" y="270" font-family="Arial" font-size="10" fill="#666">10.0.0.1</text>
                                 <text x="495" y="270" font-family="Arial" font-size="10" fill="#666">10.0.0.2</text>
@@ -1116,21 +1111,21 @@
                                 <div class="command-comment">// 一、AS 100（北京）配置</div>
                                 <div class="command-comment">// 1. 北京边界路由器（BJ-Edge）配置EBGP邻居（上海SH-Edge）</div>
                                 <div class="command-example">BJ-Edge: router bgp 100</div>
-                                <div class="command-example">BJ-Edge: neighbor 20.0.0.2 remote-as 200</div> <!-- 邻居AS为200（上海） -->
-                                <div class="command-example">BJ-Edge: neighbor 20.0.0.2 update-source GigabitEthernet0/0</div> <!-- 指定互联接口 -->
+                                <div class="command-example">BJ-Edge: neighbor 10.0.0.2 remote-as 200</div> <!-- 邻居AS为200（上海），互联段10.0.0.0/30 -->
+                                <div class="command-example">BJ-Edge: neighbor 10.0.0.2 update-source GigabitEthernet0/0</div> <!-- 指定互联接口 -->
                                 <div class="command-example">BJ-Edge: network 192.168.1.0 mask 255.255.255.0</div> <!-- 宣告北京内部网段 -->
-                                
+
                                 <div class="command-comment">// 2. 北京核心路由器（BJ-Core）配置IBGP邻居（同AS内部）</div>
                                 <div class="command-example">BJ-Core: router bgp 100</div>
                                 <div class="command-example">BJ-Core: neighbor 192.168.1.2 remote-as 100</div> <!-- 邻居为BJ-Edge的内部IP -->
-                                
+
                                 <div class="command-comment">// 二、AS 200（上海）配置</div>
                                 <div class="command-comment">// 1. 上海边界路由器（SH-Edge）配置EBGP邻居（北京BJ-Edge）</div>
                                 <div class="command-example">SH-Edge: router bgp 200</div>
-                                <div class="command-example">SH-Edge: neighbor 20.0.0.1 remote-as 100</div> <!-- 邻居AS为100（北京） -->
-                                <div class="command-example">SH-Edge: neighbor 20.0.0.1 update-source GigabitEthernet0/0</div> <!-- 指定互联接口 -->
+                                <div class="command-example">SH-Edge: neighbor 10.0.0.1 remote-as 100</div> <!-- 邻居AS为100（北京），互联段10.0.0.0/30 -->
+                                <div class="command-example">SH-Edge: neighbor 10.0.0.1 update-source GigabitEthernet0/0</div> <!-- 指定互联接口 -->
                                 <div class="command-example">SH-Edge: network 192.168.2.0 mask 255.255.255.0</div> <!-- 宣告上海内部网段 -->
-                                
+
                                 <div class="command-comment">// 2. 上海核心路由器（SH-Core）配置IBGP邻居（同AS内部）</div>
                                 <div class="command-example">SH-Core: router bgp 200</div>
                                 <div class="command-example">SH-Core: neighbor 192.168.2.2 remote-as 200</div> <!-- 邻居为SH-Edge的内部IP -->
@@ -1146,7 +1141,7 @@
                         <p>极客公司规模扩大后，北京总部与上海分部需跨地域传输业务数据（如研发部代码、市场部素材），但互联网传输不稳定，因此租用运营商的“专线链路”（如SDH/DDN）。普通路由器默认使用HDLC封装，无法适配专线，且缺乏身份验证，存在链路被冒用的风险，怎么办？。</p>
                         <p><strong>核心技术：</strong>PPP协议（点到点协议），支持专线链路适配+身份验证（PAP/CHAP），保障跨地域连接安全。</p>
                     </div>
-                    
+
                     <!-- 拓扑图（与其他阶段一致的显示方式，替换src为实际图片路径） -->
                     <div class="network-topology" id="topology4" style="display: flex; align-items: center; justify-content: center;">
                         <img src="./fig/ppp.png" alt="广域网PPP拓扑图" style="max-width: 100%; max-height: 100%; object-fit: contain;">
@@ -1156,8 +1151,8 @@
                     <!-- 资源链接（与其他阶段一致的info-link样式） -->
                     <a href="./pkt/ppp.pkt" class="info-link">点击下载PPP配置拓扑</a>
                     <a href="./operation_tutorial_video/ppp.mp4" class="info-link" target="_blank">点击查看PPP配置讲解</a>
-                    
-                    
+
+
                     <!-- 配置命令（与其他阶段一致的command-display样式） -->
                     <div class="command-display">
                         <h4>PPP协议核心配置命令（总部路由器）</h4>
@@ -1165,15 +1160,15 @@
                         <div class="command-example">BJ-Router(config)# interface serial 2/0</div>
                         <div class="command-comment">// 2. 配置接口IP（与分部路由器互联网段，如20.0.0.1/30）</div>
                         <div class="command-example">BJ-Router(config-if)# ip address 20.0.0.1 255.255.255.252</div>
-                          <div class="command-comment">// 3. 配置接口时钟频率，取640000</div>
+                        <div class="command-comment">// 3. 配置接口时钟频率（64000 bps，DCE端配置）</div>
                         <div class="command-example">BJ-Router(config-if)# clock rate 64000</div>
-                        <div class="command-comment">// 3. 启用PPP封装（替换默认的HDLC，适配专线）</div>
+                        <div class="command-comment">// 4. 启用PPP封装（替换默认的HDLC，适配专线）</div>
                         <div class="command-example">BJ-Router(config-if)# encapsulation ppp</div>
-                        <div class="command-comment">// 4. 配置CHAP身份验证（更安全，替代PAP）</div>
+                        <div class="command-comment">// 5. 配置CHAP身份验证（更安全，替代PAP）</div>
                         <div class="command-example">BJ-Router(config-if)# ppp authentication chap</div>
-                        <div class="command-comment">// 5. 配置CHAP认证的用户名和密码（分部需相同）</div>
+                        <div class="command-comment">// 6. 配置CHAP认证的用户名和密码（分部需相同）</div>
                         <div class="command-example">BJ-Router(config)# username SH-Router password ppp123</div>
-                        
+
                         <div class="command-comment">// 分部路由器对应配置（仅需修改IP和用户名）</div>
                         <div class="command-example">SH-Router(config)# interface serial 3/0</div>
                         <div class="command-example">SH-Router(config-if)# ip address 20.0.0.2 255.255.255.252</div>
@@ -1186,11 +1181,11 @@
                 <!-- 阶段5: 应用服务配置 -->
                 <div class="network-stage" id="stage5">
                      <div class="highlight" style="margin-bottom:20px;"><p><strong>极客科技场景需求：</strong>随着公司员工增加，IT部门每天要处理3类高频问题：①新员工电脑需手动配置IP、网关，耗时且易出错；②研发部需要上传代码到服务器，市场部需要下载宣传素材，缺乏统一文件传输工具；③员工记不住“192.168.1.100”这种IP地址，访问公司官网（内部版）时经常输错。如何通过网络应用配置解决这些问题？</p><p><strong>答案：</strong>部署DHCP、FTP、DNS、Web、Email 5类核心应用服务，实现“自动配网、高效传文件、易记地址访问”。</p></div>
-                    
+
                     <div class="network-topology" id="topology5" style="display: flex; align-items: center; justify-content: center;">
                         <img src="./fig/appconfig.png" alt="应用服务配置拓扑图" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
-                
+
                     <a href="./pkt/appconfig.pkt" class="info-link">点击下载应用服务配置拓扑</a>
                     <a href="operation_tutorial_video/dhcp.mp4" class="info-link" target="_blank">点击查看DHCP应用服务配置讲解</a>
                     <a href="operation_tutorial_video/dhcp_on_router.mp4" class="info-link" target="_blank">点击查看路由器的DHCP配置讲解</a>
@@ -1205,7 +1200,7 @@
 
                 <!-- 阶段6: 网络安全（新增） -->
                 <div class="network-stage" id="stage6">
-                    
+
                     <!-- 6.1 防火墙ACL（访问控制） -->
                     <div class="substage active" id="substage6.1">
                         <div class="highlight">
@@ -1254,26 +1249,26 @@
                             <div class="command-example">Router(config)# access-list 10 permit 192.168.1.0 0.0.0.255</div> <!-- 允许总部网络 -->
                             <div class="command-example">Router(config)# access-list 10 deny 192.168.20.0 0.0.0.255</div> <!-- 拒绝市场部VLAN20 -->
                             <div class="command-example">Router(config)# access-list 10 deny any</div> <!-- 拒绝其他所有IP -->
-                            
+
                             <div class="command-comment">// 2. 应用到路由器连接财务网段的接口（假设为fastethernet 6/0，出站方向）</div>
                             <div class="command-example">Router(config)# interface fastethernet 6/0</div> <!-- 连接财务网段的接口（需按实际拓扑调整） -->
                             <div class="command-example">Router(config-if)# ip access-group 10 out</div> <!-- 出站方向应用ACL规则（靠近目标，符合标准ACL原则） -->
-                            
+
                             <h4>示例2：扩展ACL配置（不允许市场部访问财务服务器）</h4>
                             <div class="command-comment">// 1. 创建扩展ACL（编号100，属于扩展ACL范围100-199）</div>
-                            <div class="command-example">Router(config)# access-list 100 deny ip any host 192.168.30.10</div> <!-- 不允许访问财务服务器，其中host 192.168.30.10 完全等价于 192.168.30.10 0.0.0.0-->
+                            <div class="command-example">Router(config)# access-list 100 deny ip 192.168.20.0 0.0.0.255 host 192.168.30.10</div> <!-- 仅拒绝市场部访问财务服务器；host 192.168.30.10 等价于 192.168.30.10 0.0.0.0 -->
                             <div class="command-example">Router(config)# access-list 100 permit ip any any</div> <!-- 允许访问财务其他设备 -->
-                            
+
                             <div class="command-comment">// 2. 应用到路由器连接市场网段的接口（假设为fastethernet 7/0，入站方向）</div>
                             <div class="command-example">Router(config)# interface fastethernet 7/0</div> <!-- 连接市场网段的接口（靠近源，符合扩展ACL原则） -->
                             <div class="command-example">Router(config-if)# ip access-group 100 in</div> <!-- 入站流量应用ACL规则 -->
                             <div class="command-comment">// 3. 验证ACL配置</div>
                             <div class="command-example">Router# show access-lists</div> <!-- 查看所有ACL规则及命中次数 -->
                             <div class="command-example">Router# show ip access-group</div> <!-- 查看ACL应用的接口和方向 -->
-                        </div>  
-                  
+                        </div>
+
                     </div>
-                                      
+
                     <!-- 6.2 VPN虚拟专用网络 -->
                     <div class="substage" id="substage6.2">
                         <div class="highlight">
@@ -1293,14 +1288,13 @@
                         <a href="./pkt/vpn.pkt" class="info-link">点击下载VPN配置拓扑</a>
                        <!-- <a href="operation_tutorial_video/VPN配置讲解.mp4" class="info-link" target="_blank">点击查看VPN配置讲解</a>
                         <a href="operation_tutorial_video/VPN连接测试.mp4" class="info-link" target="_blank">点击查看VPN连接测试讲解</a>-->
-                       
+
                         <a href="./vpn_command.html" class="info-link" target="_blank">点击查看VPN配置命令</a>
 
 
                     </div>
 
-                    <!-- 6.3 新增NAT技术子项目（放在 6.1/6.2 同一个 stage6 容器内，
-                         避免重复 id 导致 NAT 内容无法显示） -->
+                    <!-- 6.3 新增NAT技术子项目（放在 6.1/6.2 同一个 stage6 容器内，避免重复 id） -->
                     <div class="nat-container">
                         <!-- NAT技术子项目 -->
                         <div class="substage" id="substage6.3">
@@ -1356,7 +1350,7 @@
                     </div>
                 </div>
 
-               
+
                 <!-- 阶段8: 综合实践（修改后，含基础实践/进阶实践） -->
                 <div class="network-stage" id="stage8">
                     <!-- 综合实践统一拓扑图（基础实践用原有拓扑，进阶实践用场景拓扑） -->
@@ -1387,7 +1381,7 @@
                                 <li>4. 全网需支持PPP广域网接入（对接运营商），部分远程管理人员需通过VPN接入办公</li>
                             </ul>
                         </div>
-                        
+
                         <h3 style="color: #1a6bc4; margin: 20px 0 15px;">一、设计案例具体流程</h3>
                         <div class="concept-box">
                             <div class="concept-title">🚀 步骤1：需求分析与网络规划</div>
@@ -1396,14 +1390,14 @@
                                 <li>VLAN规划：VLAN10（客房）、VLAN20（办公）、VLAN30（服务器）</li>
                                 <li>设备规划：核心路由器1台（对接PPP广域网+VPN）、接入交换机2台（客房/办公）、服务器2台（入住系统+认证）</li>
                             </ul>
-                            
+
                             <div class="concept-title">🚀 步骤2：拓扑设计与设备连接</div>
                             <ol>
                                 <li>核心路由器：FastEthernet0/0连接办公交换机（Trunk）、FastEthernet0/1连接客房交换机（Trunk）、Serial2/0对接运营商PPP链路</li>
                                 <li>办公交换机：Access接口连接办公PC和服务器区设备，Trunk接口连接路由器</li>
                                 <li>客房交换机：Access接口连接客房PC，Trunk接口连接路由器</li>
                             </ol>
-                            
+
                             <div class="concept-title">🚀 步骤3：设备配置实施</div>
                             <ul>
                                 <li>交换机配置：VLAN创建、Access/Trunk接口划分</li>
@@ -1413,9 +1407,9 @@
                         </div>
                     </div>
 
-                </div>   
+                </div>
 
-               
+
                 <!-- 阶段7: 数据流分析 -->
                 <div class="network-stage" id="stage7">
                     <div style="display: flex;">
@@ -1423,41 +1417,41 @@
                         <div style="flex: 1; padding-right: 20px;">
                             <div class="highlight">
                                 <p>随着公司业务增长，极客公司网络中的数据传输日益复杂。研发部需要访问财务部服务器获取数据，市场部需要与外部客户进行大量数据交换，这些数据在网络中如何传输？出现故障时如何排查？</p>
-                                
+
                                 <p><strong>问题导入：</strong>"如何直观地查看网络中数据的传输路径和具体内容？当网络出现通信故障时，如何通过分析数据流向来定位问题根源？"</p>
-                                
+
                                 <div class="concept-title">🔍 答案：数据流分析工具</div>
                                 <p>通过专业的网络分析工具，可以捕获和分析网络中的数据报文，查看数据的传输路径、协议类型、源地址、目的地址等关键信息，帮助我们理解网络通信过程和排查网络故障。</p>
                             </div>
                         </div>
-                        
-                        
+
+
                     </div>
                 </div>
             </div>
-            
+
             <div class="explanation">
                 <!-- 阶段1：组建局域网 说明 -->
                 <div class="exp-stage" id="exp-stage1">
                     <h2>局域网孤岛</h2>
                     <p>极客公司创建初期，规模小巧，仅在城市一角设一间简约办公室。几名核心成员怀揣技术理想，无明确分工、并肩协作，在此开启逐梦之路。</p>
-                    
+
                     <div class="highlight">
                         <p><strong>问题导入：</strong> "办公室内的员工的电脑需要互联互通，怎么办？"</p>
                     </div>
-                    
+
                     <div class="concept-box">
                         <div class="concept-title">💡 关键概念：交换机</div>
                         <p>通过交换机组建局域网，实现电脑设备的互联互通。交换机依据MAC地址进行数据包的转发。</p>
                         <a href="./PPT/MAC_address_and_frame_format.pptx" class="info-link" target="_blank">点击查看MAC地址与MAC帧格式介绍（PPT）</a>
                     </div>
-                    
+
                     <div class="concept-box">
                         <div class="concept-title">🗺️ 关键概念：MAC表</div>
                         <p>交换机的"导航地图"，告诉它去往某个设备，从哪个接口转发出去。</p>
                         <a href="https://www.bilibili.com/video/BV1yY411b753/?vd_source=67a412c416b4717fee360508599d6de5" class="info-link" target="_blank">点击查看交换机的转发原理</a>
                     </div>
-                    
+
                     <div class="concept-box">
                         <div class="concept-title">🗺️ 实践要求</div>
                         <p>掌握基于Packet tracer的局域网组建方法，PC机的IP配置方法，通过simulation模式观察交换机的数据转发过程</p>
@@ -1469,16 +1463,16 @@
                 <div class="exp-stage" id="exp-stage2">
                     <h2>虚拟局域网(VLAN)</h2>
                     <p>随着公司规模扩大，北京总部办公室人员增多，部门划分更细致（研发部、市场部、财务部），所有设备连接在同一台交换机上导致广播风暴和安全隐患。</p>
-                    
+
                     <div class="highlight">
                         <p><strong>问题导入：</strong> "如何在同一台物理交换机上，将不同部门的设备通信隔离开？"</p>
                     </div>
-                    
+
                     <div class="concept-box">
                         <div class="concept-title">🔒 关键概念：虚拟局域网(VLAN)</div>
                         <p>将一个物理局域网在逻辑上划分成多个不同的广播域（子网络）。</p>
                     </div>
-                    
+
                     <div class="concept-box">
                         <h3>VLAN的核心作用</h3>
                         <ul>
@@ -1487,7 +1481,7 @@
                             <li><strong>灵活管理</strong>：设备可以根据部门需求划分到不同VLAN，不受物理位置限制</li>
                         </ul>
                     </div>
-                    
+
                     <div class="concept-box">
                         <h3>VLAN类型</h3>
                         <div class="protocol-comparison">
@@ -1506,22 +1500,22 @@
                         </div>
                     </div>
 
-                    <div class="concept-box">                   
+                    <div class="concept-box">
                         <h3>VLAN间通信</h3>
                         <p>不同VLAN之间默认无法通信，需要通过路由器或三层交换机实现互通，这一过程称为"VLAN间路由"。</p>
                          <p><strong>具体配置方法查看下一阶段“网络互联”中的"单臂路由"</strong></p>
-                    </div> 
+                    </div>
 
                     <div class="concept-box">
                         <div class="concept-title">🗺️ 实践要求</div>
-                        <p>掌握VLAN的配置方法，能够查看VLAN配制结果；点击左上角“智能自测”按钮，完成VLAN项目测试。</p>
+                        <p>掌握VLAN的配置方法，能够查看VLAN配置结果；点击本阶段“智能自测”按钮，完成VLAN项目测试。</p>
                     </div>
 
                 </div>
 
                 <!-- 阶段3：网络互联 说明（包含子阶段说明） -->
                 <div class="exp-stage" id="exp-stage3">
-                    <h2>网络互联</h2> 
+                    <h2>网络互联</h2>
                     <!-- 网络互联子项目切换按钮（迁移到右侧） -->
                     <div style="margin-bottom: 15px; border-bottom: 1px solid #eaeef2; padding-bottom: 10px;">
                         <button class="substage-btn active" data-substage="3.1">单臂路由</button>
@@ -1530,7 +1524,7 @@
                     </div>
                     <!-- 3.1 单臂路由 说明 -->
                     <div class="exp-substage active" id="exp-substage3.1">
-                    
+
                     <h3>单臂路由</h3>
 
                     <div class="highlight">
@@ -1550,21 +1544,23 @@
                             <div class="command-example">Router(config)# interface fastethernet 0/0.1</div>
                             <div class="command-example">Router(config-subif)# encapsulation dot1q 10</div>
                             <div class="command-example">Router(config-subif)# ip address 192.168.10.1 255.255.255.0</div>
-                            
+
                             <div class="command-comment">// 路由器子接口配置（对应VLAN 20）</div>
-                            <div class="command-example">Router(config-subif)# interface fastethernet 0/0.2</div>
+                            <div class="command-example">Router(config-subif)# exit</div>
+                            <div class="command-example">Router(config)# interface fastethernet 0/0.2</div>
                             <div class="command-example">Router(config-subif)# encapsulation dot1q 20</div>
                             <div class="command-example">Router(config-subif)# ip address 192.168.20.1 255.255.255.0</div>
-                            
+
                             <div class="command-comment">// 启用物理接口</div>
-                            <div class="command-example">Router(config-subif)# interface fastethernet 0/0</div>
+                            <div class="command-example">Router(config-subif)# exit</div>
+                            <div class="command-example">Router(config)# interface fastethernet 0/0</div>
                             <div class="command-example">Router(config-if)# no shutdown</div>
                     </div>
-                    
+
                     <div class="concept-box">
                         <div class="concept-title">🗺️ 实践要求</div>
-                        <p>下载左侧拓扑，完成单臂路由配置，实现网络连通，并利用ping测试连通性；点击左上角“智能自测”按钮，完成单臂路由项目的测试。</p>
-                    </div>  
+                        <p>下载左侧拓扑，完成单臂路由配置，实现网络连通，并利用ping测试连通性；点击本阶段“智能自测”按钮，完成单臂路由项目的测试。</p>
+                    </div>
 
 
                     </div>
@@ -1572,19 +1568,19 @@
                     <!-- 3.2 静态路由 说明 -->
                     <div class="exp-substage" id="exp-substage3.2">
                     <h3>静态路由</h3>
-                    
+
                     <div class="concept-box">
- 
+
                         <div class="concept-title">⚙️静态路由配置命令格式</div>
-                        
+
                         <div class="command-example">ip route [目标网络] [子网掩码] [下一跳IP/出口]</div>
                     </div>
-                    
+
                     <div class="concept-box">
                         <div class="concept-title">🌐 特殊静态路由：默认路由</div>
                         <p>当路由表中没有匹配的具体路由条目时，用于转发数据包的路由（通配符0.0.0.0 0.0.0.0）。</p>
                     </div>
-                    
+
                     <h3>总部路由器路由表示例</h3>
                     <div class="routing-table-container">
                         <table class="routing-table">
@@ -1618,14 +1614,14 @@
                             </tbody>
                         </table>
                     </div>
-                    
+
                     <h3>静态路由特点</h3>
                     <p><strong>优点：</strong> 简单、精确、不占用网络资源、安全。</p>
                     <p><strong>缺点：</strong> <span style="color: #e74c3c;">不能自动适应网络变化</span>。</p>
                     <div class="concept-box">
                         <div class="concept-title">🗺️ 实践要求</div>
-                        <p>下载左侧拓扑，完成静态路由配置，并通过ping测试连通性；点击左上角“智能自测”按钮，完成静态路由项目的测试。</p>
-                    </div> 
+                        <p>下载左侧拓扑，完成静态路由配置，并通过ping测试连通性；点击本阶段“智能自测”按钮，完成静态路由项目的测试。</p>
+                    </div>
                 </div>
 
 
@@ -1637,21 +1633,21 @@
                         <div style="margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px dashed #eaeef2;">
                             <button class="dynamic-btn active" data-dynamic="igp">IGP协议</button>
                             <button class="dynamic-btn" data-dynamic="egp">EGP协议</button>
-                        </div>   
+                        </div>
                         <!-- IGP协议 说明 -->
                         <div class="exp-dynamic active" id="exp-igp">
                                 <h2>内部网关协议(IGP)</h2>
-                                                             
+
                                 <div class="highlight">
                                     <p>用于在同一个<strong>自治系统内部(AS)</strong>交换路由信息的动态路由协议</p>
                                 </div>
-                                
+
                                 <div class="concept-box">
                                     <div class="concept-title">🏢 关键概念：自治系统(AS)</div>
                                     <p><strong>网络世界的 “独立行政区”</strong></p>
                                     <p>自治系统（Autonomous System，简称 AS）是互联网中由单一机构（如企业、运营商、高校）管理、遵循统一路由策略的独立网络集合，可以通俗理解为网络世界里的 “独立行政区”—— 有自己的 “管理规则” 和 “对外联络方式”，内部自主管理，外部通过固定 “接口” 与其他 “行政区”（其他 AS）互联互通。</p>
                                 </div>
-                                
+
                                 <h3>常见IGP协议对比</h3>
                                 <div class="protocol-comparison">
                                     <div class="protocol-card rip">
@@ -1673,17 +1669,17 @@
                                         <a href="https://www.bilibili.com/video/BV1ZJ411k744?spm_id_from=333.788.recommend_more_video.-1&amp;trackid=web_related_0.router-related-2206146-j2qzm.1762754331703.183&amp;vd_source=67a412c416b4717fee360508599d6de5" target="_blank" class="info-link">OSPF协议详细介绍</a>
                                     </div>
                                 </div>
-                                
+
                                 <h3>总部网关路由器路由表 (OSPF)</h3>
                                 <div class="routing-table-container">
-                                 <img src="./fig/OSPF_routing_table.png" alt="总部网关路由器路由表" style="max-width: 100%; max-height: 100%; object-fit: contain;">   
+                                 <img src="./fig/OSPF_routing_table.png" alt="总部网关路由器路由表" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                                 </div>
 
                                 <div class="concept-box">
                                     <div class="concept-title">🗺️ 实践要求</div>
                                     <p>下载左侧拓扑，完成RIP和OSPF协议的配置，并进行连通性实验。完成OSPF实践作业，并撰写报告并通过指定方式提交</p>
                                     <a href="./homework/OSPF_dynamic_routing_experiment.docx" class="info-link">点击下载OSPF动态路由实验作业指导书（必做）</a>
-                                    <a href="./homework/report_model_ospf.docx" class="info-link">点击下载OSPF动态路由实验报告模版</a> 
+                                    <a href="./homework/report_model_ospf.docx" class="info-link">点击下载OSPF动态路由实验报告模版</a>
                                     <p><strong>作业实验报告提交方式：</strong>优慕课-计算机网络基础-单元学习-实验-OSPF实验</p>
                                     <p class="text-muted" style="margin-top: var(--spacing-md);">💡 截止时间：（上次课上课之前）</p>
                                 </div>
@@ -1698,18 +1694,18 @@
                                 </div>
                             </div>
                             <p><strong>BGP协议是典型的EGP类协议。</strong></p>
-                             <a href="https://www.bilibili.com/video/BV1c4411d7jb?vd_source=67a412c416b4717fee360508599d6de5&spm_id_from=333.788.videopod.episodes&p=53" target="_blank" class="info-link">BGP协议详细介绍</a>                            
+                             <a href="https://www.bilibili.com/video/BV1c4411d7jb?vd_source=67a412c416b4717fee360508599d6de5&spm_id_from=333.788.videopod.episodes&p=53" target="_blank" class="info-link">BGP协议详细介绍</a>
                             <div class="concept-box">
                                 <div class="concept-title">⚙️ BGP协议核心配置命令格式</div>
                                 <div class="command-comment">// 1. 进入BGP进程（AS号为自治系统编号，如100/200）</div>
                                 <div class="command-example">Router(config)# router bgp [AS号]</div>
-                                
+
                                 <div class="command-comment">// 2. 配置BGP邻居（remote-as后接邻居所属AS号）</div>
                                 <div class="command-example">Router(config-router)# neighbor [邻居IP] remote-as [邻居AS号]</div>
-                                
+
                                 <div class="command-comment">// 3. （可选）指定邻居互联接口（避免接口IP变化导致邻居断开）</div>
                                 <div class="command-example">Router(config-router)# neighbor [邻居IP] update-source [接口名称]</div>
-                                
+
                                 <div class="command-comment">// 4. 宣告本AS内的直连网段（mask后接子网掩码）</div>
                                 <div class="command-example">Router(config-router)# network [网段地址] mask [子网掩码]</div>
                             </div>
@@ -1724,7 +1720,7 @@
                             <div class="concept-box">
                                 <div class="concept-title">🗺️ 实践要求</div>
                                 <p>了解BGP的配置，可参考视频进行配置实验，不做考核要求</p>
-                            </div>        
+                            </div>
                         </div>
 
                     </div>
@@ -1733,7 +1729,7 @@
                 <!-- 新增阶段4：广域网PPP 说明 -->
                 <div class="exp-stage" id="exp-stage4">
                     <h2>广域网PPP协议</h2>
-                    
+
                     <!-- 关键概念（与其他阶段一致的concept-box样式） -->
                     <div class="concept-box">
                         <div class="concept-title">📚 关键概念：PPP协议</div>
@@ -1741,10 +1737,10 @@
                         <ul>
                             <li><strong>链路适配</strong>：支持专线、拨号等多种广域网链路，替代路由器默认的HDLC（仅支持同品牌设备）；</li>
                             <li><strong>身份验证</strong>：提供PAP（明文验证，简单）和CHAP（加密验证，安全），防止链路被非法设备接入；</li>
-                            
+
                         </ul>
                     </div>
-                    
+
                     <!-- 与静态路由对比（帮助理解逻辑衔接） -->
                     <h3>PPP与网络互联的逻辑关系</h3>
                     <p>在极客公司场景中，PPP是“网络互联”的<strong>链路基础</strong>：</p>
@@ -1753,33 +1749,33 @@
                         <li>第二步：在PPP链路基础上，配置动态路由（如OSPF），实现总部192.168.1.0与分部192.168.2.0的互通；</li>
                         <li>简单说：PPP解决“链路能不能通”，路由解决“数据往哪传”。</li>
                     </ol>
-                    
+
                     <!-- 验证方法（与其他阶段一致的highlight样式） -->
                     <div class="highlight">
                         <p><strong>验证方法：</strong></p>
                         <ul>
                             <li>1. 接口状态验证：执行 <code>show ip interface brief</code>，查看Serial接口状态为“up/up”（表示PPP链路已建立）；</li>
-                            <li>2. 身份验证：执行 <code>show ppp authentication</code>，查看CHAP验证状态为“SUCCEEDED”（表示验证通过）；</li>
+                            <li>2. 身份验证：执行 <code>debug ppp authentication</code>，查看CHAP验证状态为“SUCCEEDED”（表示验证通过）；</li>
                             <li>3. 连通性验证：总部路由器ping分部路由器互联IP（20.0.0.2），能通则PPP链路正常。</li>
                         </ul>
                     </div>
                     <div class="highlight">
-                        <p><strong>实践要求：</strong>结合讲解视频，完成左侧网络中北京总部与深圳分部、上海分部与深圳分部的PPP配置。</p>    
+                        <p><strong>实践要求：</strong>结合讲解视频，完成左侧网络中北京总部与上海分部之间的PPP配置。</p>
                         <p><strong>验证方法：</strong>用不同网络中的主机进行互ping操作，看是否能够ping通。</p>
-                        <p><strong>智能自测：</strong>点击左上角的“智能自测”，完成PPP项目的测试。</p>
-                    </div>                    
+                        <p><strong>智能自测：</strong>点击本阶段的“智能自测”，完成PPP项目的测试。</p>
+                    </div>
                 </div>
 
                 <!-- 阶段5：应用配置 说明 -->
                 <div class="exp-stage" id="exp-stage5">
-                    
-                   
+
+
                     <h2>应用配置</h2>
 
                     <div class="highlight">
-                        <p><strong>实践总要求</strong></p>    
-                        <p>按照各应用的实践要求完成实践；点击左侧“智能自测”，完成应用配置项目的自测练习。</p>
-                    </div>  
+                        <p><strong>实践总要求</strong></p>
+                        <p>按照各应用的实践要求完成实践；点击本阶段“智能自测”，完成应用配置项目的自测练习。</p>
+                    </div>
 
                     <!-- 应用配置子项目切换按钮 -->
                     <div style="margin-bottom: 15px; border-bottom: 1px solid #eaeef2; padding-bottom: 10px;">
@@ -1788,7 +1784,7 @@
                         <button class="substage-btn" data-app="ftp">FTP服务</button>
                         <button class="substage-btn" data-app="web">WWW服务</button>
                         <button class="substage-btn" data-app="email">Email服务</button>
-                    </div>               
+                    </div>
                     <!-- DHCP服务说明 -->
                     <div class="app-content active" id="app-dhcp">
                         <h3>DHCP服务配置</h3>
@@ -1819,7 +1815,7 @@
                         </div>
 
                         <div class="command-display">
-                            
+
                             <h4>路由器DHCP配置</h4>
                             <div>
                             <p>🌐路由器完全可以配置DHCP服务。这实际上是现代路由器一项非常核心且常用的功能，它能自动为网络中的设备分配IP地址</p>
@@ -1832,9 +1828,9 @@
 
                         </div>
                         <div class="highlight">
-                            <p><strong>实践要求：</strong>结合讲解视频，完成左侧网络的DHCP服务器配置，实现分部1中主机IP的自动配置。</p>    
+                            <p><strong>实践要求：</strong>结合讲解视频，完成左侧网络的DHCP服务器配置，实现分部1中主机IP的自动配置。</p>
                             <p><strong>验证方法：</strong>电脑设置“自动获取IP”，查看是否拿到配置的IP地址。</p>
-                            
+
                         </div>
                     </div>
 
@@ -1851,11 +1847,10 @@
                         </div>
                         <div class="command-display">
                             <h4>DNS配置命令</h4>
-                            <div class="command-comment">// DNS服务器基本配置</div>
-                            <div class="command-example">DNS-Server(config)# ip domain-lookup</div>
-                            <div class="command-example">DNS-Server(config)# ip name-server 192.168.1.254</div>
-                            <div class="command-example">DNS-Server(config)# ip host www.geektech.com 192.168.1.100</div>
-                            <div class="command-example">DNS-Server(config)# ip host mail.geektech.com 192.168.1.101</div>
+                            <div class="command-comment">// DNS 服务需在服务器的 Services → DNS 面板添加 A 记录（名称 → IP），而不是在路由器上配 ip host</div>
+                            <div class="command-example">示例记录：www.jike.com → 192.168.1.100；email.jike.com → 192.168.1.101</div>
+                            <div class="command-comment">// 客户端主机需指向 DNS 服务器地址（在 PC 的 DNS 配置或路由器地址池中指定）</div>
+                            <div class="command-example">Router(dhcp-config)# dns-server 192.168.1.254</div>
                         </div>
                         <div class="highlight">
                         <p><strong>实践要求：</strong>结合讲解视频，完成左侧网络的DNS服务器配置，具体参数如下：</p>
@@ -1943,7 +1938,7 @@
                             <p><strong>实践要求：</strong>结合讲解视频，完成左侧网络的EMAIL服务器配置，将服务器域名设置为jike.com,添加zhangsan@jike.com和lisi@jike.com两个账号,密码为学号后三位。选择两台电脑设置email client，进行账号和服务器设置</p>
                             <p><strong>验证方法：</strong>用邮件客户端配置账号，能发送/接收内部邮件则成功。</p>
                         </div>
-                    </div>            
+                    </div>
 
                 </div>
 
@@ -1952,8 +1947,8 @@
                     <h2> 网络安全</h2>
 
                     <div class="highlight">
-                        <p><strong>实践要求：</strong>了解ACL、VPN和NAT的配置方法，下载左侧拓扑，进行相关配置练习，其中NAT留有必做作业，请通过指定方法提交实验报告；点击左侧“智能自测”，完成网络安全项目自测。</p>
-                        
+                        <p><strong>实践要求：</strong>了解ACL、VPN和NAT的配置方法，下载左侧拓扑，进行相关配置练习，其中NAT留有必做作业，请通过指定方法提交实验报告；点击本阶段“智能自测”，完成网络安全项目自测。</p>
+
                     </div>
                     <!-- 网络安全子项目切换按钮（右侧） -->
                     <div style="margin-bottom: 15px; border-bottom: 1px solid #eaeef2; padding-bottom: 10px;">
@@ -1964,7 +1959,7 @@
                     <!-- 6.1 ACL 说明 -->
                     <div class="exp-substage active" id="exp-substage6.1">
                         <h2> 防火墙ACL</h2>
-                        
+
                         <div class="concept-box">
                             <div class="concept-title">📚 核心知识点</div>
                             <ul>
@@ -1987,7 +1982,7 @@
                             </ul>
                             <p><strong>配置原则：</strong>标准ACL尽量靠近目标设备，扩展ACL尽量靠近源设备（减少无效数据传输）。</p>
                         </div>
-                        
+
                         <h3>实验设计</h3>
                         <p>拓扑核心信息：路由器连接4个网段，财务服务器（192.168.30.10）需限制访问，禁止市场部访问。</p>
                         <p>1. 需求1：禁止市场部（192.168.20.0/24）访问财务网段（192.168.30.0/24）→ 用标准ACL（仅控制源IP）。</p>
@@ -1996,12 +1991,12 @@
                         <p>下载拓扑，分别针对"需求1"和"需求2"进行ACL的配置。</p>
                         <p><strong>验证方法：</strong></p>
                         <ul>
-                            
+
                             <li>用市场部电脑（192.168.20.8）ping财务服务器，应不通；访问http://192.168.30.10，应拒绝。</li>
                             <li>用研发部电脑（192.168.10.5）ping财务服务器（192.168.30.10），可以通；访问http://192.168.30.10，不能打开。</li>
                             <li>在路由器执行`show access-lists`，查看规则命中次数。</li>
                         </ul>
-                        
+
                         <div class="highlight">
                             <p><strong>注意事项：</strong></p>
                             <ul>
@@ -2010,10 +2005,10 @@
                                 <li>接口方向：inbound是“数据进入接口时验证”，outbound是“数据离开接口时验证”，需根据ACL类型选择（标准ACL靠近目标，扩展ACL靠近源）。</li>
                             </ul>
                         </div>
-                        
+
 
                     </div>
-                    
+
                     <!-- 6.2 VPN 说明 -->
                     <div class="exp-substage" id="exp-substage6.2">
                         <h2>VPN虚拟专用网络</h2>
@@ -2030,7 +2025,7 @@
                             <a href="https://www.bilibili.com/video/BV18g411D7Fm?spm_id_from=333.788.videopod.episodes&vd_source=67a412c416b4717fee360508599d6de5&p=65" target="_blank" class="info-link">VPN协议原理讲解微课视频</a>
                         </div>
 
-                        
+
                         <h3>实验设计（极客公司场景）</h3>
                         <p>1. 场景：员工在家用电脑（公网IP：123.123.123.123）远程访问公司内部服务器（192.168.1.100）</p>
                         <p>2. 配置步骤：</p>
@@ -2039,7 +2034,7 @@
                             <li>员工电脑（Windows）创建VPN连接，输入公司出口路由器IP和预共享密钥</li>
                             <li>连接VPN后，验证是否能访问内部服务器（ping 192.168.1.100 或访问内网网站）</li>
                         </ul>
-                        
+
 
                     </div>
 
@@ -2060,7 +2055,7 @@
                                 <li><strong>PAT（端口地址转换）</strong>：多私有IP共享一个公共IP，通过端口号区分（最常用，如家庭路由器）</li>
                             </ul>
                         </div>
-                        
+
                         <!-- 配置原理部分 -->
                         <div>
                             <div class="highlight">
@@ -2076,15 +2071,15 @@
                             </ul>
                         </div>
 
-                        <div class="highlight"> 
-                            <h3>实践作业：</h3>                           
+                        <div class="highlight">
+                            <h3>实践作业：</h3>
                             <a href="./homework/nat.docx" class="info-link">点击下载NAT实验指导书</a>
                             <a href="./homework/report_model_nat.docx" class="info-link" target="_blank">点击下载NAT实验报告模版</a>
                             <p>实验报告提交方式：优慕课-计算机网络基础-单元学习-实验-NAT实验</p>
-                        </div>       
+                        </div>
 
                     </div>
-                    
+
                 </div>
 
                 <!-- 阶段8：综合实践 说明（新增，含2个项目） -->
@@ -2101,7 +2096,7 @@
                         <div class="highlight">
                             <p><strong>实践目标：</strong>整合前期所有基础技术，完成从VLAN划分、路由配置到应用部署、安全增强的全流程实践</p>
                         </div>
-                        
+
                         <h3>项目1：基础网络全流程实践</h3>
                         <div class="concept-box">
                             <div class="concept-title">📋 实践要求</div>
@@ -2113,7 +2108,7 @@
                                 <li>5. 验证：跨VLAN、跨网段ping通，应用服务可访问</li>
                             </ul>
                         </div>
-                        
+
                         <h3>项目2：安全增强型网络实践</h3>
                         <div class="concept-box">
                             <div class="concept-title">📋 实践要求</div>
@@ -2123,7 +2118,7 @@
                                 <li>3. 验证：ACL拦截生效，VPN连接后可正常访问内网资源</li>
                             </ul>
                         </div>
-                        
+
                         <div class="concept-box">
                             <div class="concept-title">📚 参考前期阶段</div>
                             <ul>
@@ -2132,12 +2127,12 @@
                             </ul>
                         </div>
                     </div>
-                    
+
                     <!-- 8.2 进阶实践（酒店场景网络设计） -->
                     <div class="exp-substage" id="exp-substage8.2">
                         <h2>综合实践 - 进阶实践（酒店场景）</h2>
-                        
-                        
+
+
                         <h3>二、学生设计要求</h3>
                         <div class="highlight">
                             <ul>
@@ -2147,7 +2142,7 @@
                                 <li>4. 提交测试报告（含ping结果、应用访问截图、ACL/VPN验证结果）</li>
                             </ul>
                         </div>
-                        
+
                         <h3>三、设计思路提示</h3>
                         <div class="concept-box">
                             <ul>
@@ -2178,7 +2173,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="nav-buttons">
             <button class="btn-prev" id="btnPrev">上一阶段</button>
             <button class="btn-next" id="btnNext">下一阶段</button>
@@ -2196,13 +2191,13 @@
             const timelineProgress = document.getElementById('timelineProgress');
             let currentStage = 1;
             const totalStages = timelineItems.length;
-            
+
             // 更新进度条
             function updateProgress() {
                 const progressWidth = ((currentStage - 1) / (totalStages - 1)) * (document.querySelector('.timeline').offsetWidth - 60);
                 timelineProgress.style.width = `${progressWidth}px`;
             }
-            
+
             // 切换到指定阶段
             function goToStage(stage) {
                 // 隐藏首页（防止干扰）
@@ -2280,21 +2275,21 @@
                 // 5. 更新进度条
                 updateProgress();
             }
-            // 时间线点击事件（全览模式下由底部脚本接管为页内导航，此处跳过）
+            // 时间线点击事件（折叠全览模式下由底部脚本接管，此处跳过）
             timelineItems.forEach((item) => {
                 item.addEventListener('click', () => {
-                    if (document.body.classList.contains('overview-mode')) return;
+                    if (document.body.classList.contains('phase-mode')) return;
                     goToStage(parseFloat(item.dataset.stage));
                 });
             });
-            
+
             // 导航按钮事件
             // 上一阶段按钮事件
 
             btnPrev.addEventListener('click', () => {
                 const stageNumbers = Array.from(timelineItems).map(item => parseFloat(item.dataset.stage)).sort((a, b) => a - b);
                 const currentIndex = stageNumbers.indexOf(currentStage);
-                
+
                 if (currentIndex > 0) {
                     const prevStage = stageNumbers[currentIndex - 1];
                     goToStage(prevStage);
@@ -2308,14 +2303,14 @@
             btnNext.addEventListener('click', () => {
                 const stageNumbers = Array.from(timelineItems).map(item => parseFloat(item.dataset.stage)).sort((a, b) => a - b);
                 const currentIndex = stageNumbers.indexOf(currentStage);
-                
+
                 // 关键：判断当前是否为综合实践阶段（stage8）
                 if (currentStage === 8) {
                     // 弹出结束提示，不跳转
                     alert('🎉 本次实践之旅结束！恭喜你完成所有网络实践阶段的学习～');
                     return;
                 }
-                
+
                 // 其他阶段正常跳转
                 if (currentIndex < stageNumbers.length - 1) {
                     const nextStage = stageNumbers[currentIndex + 1];
@@ -2331,7 +2326,7 @@
 
 
 
-            
+
             // 初始化
             updateProgress();
         });
@@ -2340,8 +2335,9 @@
 
 
     <script>
-    // 新增：页面加载后自动激活「局域网阶段」（核心代码）
+    // 页面加载后激活默认阶段（折叠全览模式下由底部脚本接管，此处跳过）
     window.onload = function() {
+        if (document.body.classList.contains('phase-mode')) return;
         // （原有代码保留，不修改）
         // 1. 激活时间线的“局域网”标签
         document.querySelector('.timeline-item[data-stage="1"]').classList.add('active');
@@ -2368,12 +2364,12 @@
             // 1. 切换主阶段激活状态（原代码保留）
             document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('active'));
             this.classList.add('active');
-            
+
             // 2. 切换内容区域主阶段（原代码保留）
             const stage = this.getAttribute('data-stage');
             document.querySelectorAll('.network-stage').forEach(s => s.classList.remove('active'));
             document.getElementById(`stage${stage}`).classList.add('active');
-            
+
             // 3. 同步切换说明区域主阶段（新增核心代码）
             document.querySelectorAll('.exp-stage').forEach(e => e.classList.remove('active'));
             document.getElementById(`exp-stage${stage}`).classList.add('active');
@@ -2386,7 +2382,7 @@
                 document.querySelectorAll('.exp-dynamic').forEach(ed => ed.classList.remove('active'));
                 document.getElementById('exp-igp').classList.add('active');
             }
-            
+
             // 5. 更新进度条（原代码保留）
             const index = Array.from(document.querySelectorAll('.timeline-item')).indexOf(this);
             const total = document.querySelectorAll('.timeline-item').length - 1;
@@ -2401,12 +2397,16 @@
             document.querySelectorAll('.substage-btn').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
             const substage = this.getAttribute('data-substage');
+            // data-app 按钮由下方应用配置脚本单独处理，此处跳过
+            if (!substage) return;
             document.querySelectorAll('.substage').forEach(s => s.classList.remove('active'));
-            document.getElementById(`substage${substage}`).classList.add('active');
-            
+            var subEl = document.getElementById(`substage${substage}`);
+            if (subEl) subEl.classList.add('active');
+
             // 2. 同步切换说明区域子阶段（新增核心代码）
             document.querySelectorAll('.exp-substage').forEach(es => es.classList.remove('active'));
-            document.getElementById(`exp-substage${substage}`).classList.add('active');
+            var expSubEl = document.getElementById(`exp-substage${substage}`);
+            if (expSubEl) expSubEl.classList.add('active');
 
             // 3. 若切换到「动态路由」子阶段，默认激活IGP说明（新增）
             if (substage === '3.3') {
@@ -2425,7 +2425,7 @@
             const dynamic = this.getAttribute('data-dynamic');
             document.querySelectorAll('.dynamic-content').forEach(c => c.classList.remove('active'));
             document.getElementById(`${dynamic}-content`).classList.add('active');
-            
+
             // 2. 同步切换说明区域动态路由子项（新增核心代码）
             document.querySelectorAll('.exp-dynamic').forEach(ed => ed.classList.remove('active'));
             document.getElementById(`exp-${dynamic}`).classList.add('active');
@@ -2438,16 +2438,16 @@
             // 1. 切换右侧按钮激活状态（变蓝/变灰）
             document.querySelectorAll('.substage-btn[data-substage^="6."]').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
-            
+
             // 2. 获取当前点击的子阶段编号（6.1=ACL，6.2=VPN）
             const substage = this.getAttribute('data-substage');
-            
+
             // 3. 关键修复：切换左侧子阶段内容（隐藏ACL，显示VPN；或反之）
             document.querySelectorAll('.substage[id^="substage6."]').forEach(s => {
                 s.classList.remove('active'); // 先隐藏所有网络安全子阶段左侧内容
             });
             document.getElementById(`substage${substage}`).classList.add('active'); // 显示当前子阶段左侧内容
-            
+
             // 4. 切换右侧说明内容（原有逻辑保留）
             document.querySelectorAll('.exp-substage[id^="exp-substage6."]').forEach(es => {
                 es.classList.remove('active');
@@ -2463,12 +2463,12 @@
             // 1. 切换按钮激活状态（变蓝/变灰）
             document.querySelectorAll('.substage-btn[data-substage^="8."]').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
-            
+
             // 2. 切换右侧说明内容
             const substage = this.getAttribute('data-substage');
             document.querySelectorAll('.exp-substage[id^="exp-substage8."]').forEach(es => es.classList.remove('active'));
             document.getElementById(`exp-substage${substage}`).classList.add('active');
-            
+
             // 3. 切换左侧内容（基础实践：拓扑+链接 / 进阶实践：文字内容）
             if (substage === '8.1') { // 点击「基础实践」显示
                 document.getElementById('topology8-base').style.display = 'flex';
@@ -2496,17 +2496,17 @@
             // 1. 激活时间线按钮（综合实践变蓝）
             document.querySelectorAll('.timeline-item').forEach(i => i.classList.remove('active'));
             this.classList.add('active');
-            
+
             // 2. 显示综合实践阶段主内容（核心修复：改为stage8，对应左侧固定拓扑）
             document.querySelectorAll('.network-stage').forEach(s => s.classList.remove('active'));
             document.getElementById('stage8').classList.add('active');
-            
+
             // 3. 显示右侧项目1说明（默认）
             document.querySelectorAll('.exp-stage').forEach(e => e.classList.remove('active'));
             document.getElementById('exp-stage8').classList.add('active');
             document.querySelectorAll('.exp-substage[id^="exp-substage8."]').forEach(es => es.classList.remove('active'));
             document.getElementById('exp-substage8.1').classList.add('active');
-            
+
             // 4. 更新进度条
             const index = Array.from(document.querySelectorAll('.timeline-item')).indexOf(this);
             const total = document.querySelectorAll('.timeline-item').length - 1;
@@ -2526,138 +2526,165 @@
                 // 切换按钮激活状态
                 appBtns.forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
-                
+
                 // 切换对应内容显示
                 const appName = this.getAttribute('data-app');
                 appContents.forEach(content => {
                     content.classList.remove('active');
                 });
-                document.getElementById(`app-${appName}`).classList.add('active');
+                var targetApp = document.getElementById(`app-${appName}`);
+                if (targetApp) targetApp.classList.add('active');
             });
         });
-    </script>    
+    </script>
 
     <script>
-    // 折叠全览：按「工程情境驱动」的五大项目阶段重新组织原有技术内容，同页可见、可折叠
+    // 阶段切换：不改动任何原始内容，仅重新组织 DOM；点击阶段时只显示该阶段
     (function() {
         function buildOverview() {
             var content = document.querySelector('.content');
             if (!content || !document.getElementById('stage1')) return;
-            document.body.classList.add('overview-mode');
+            document.body.classList.add('phase-mode');
 
             var display = content.querySelector('.network-display');
 
-            // 五大项目阶段：业务每扩展一次，网络随之调整；把原有技术阶段归入对应项目
-            var phases = [
-                {
-                    name: '企业初创',
-                    bg: '极客公司成立之初，几名成员在一间办公室办公。业务刚起步，首要任务是把电脑连起来——完成 IP 地址规划、设备连接与交换机基础配置，让内部网络真正可用。',
-                    stages: [1]
-                },
-                {
-                    name: '部门扩张',
-                    bg: '公司业务增长，研发部、市场部、财务部相继成立。所有设备挤在同一台交换机上，广播风暴与安全隐患随之而来；与此同时，各类业务应用陆续上线。需要划分 VLAN 隔离部门，并部署 DHCP、DNS、Web、FTP、Email 等服务支撑业务。',
-                    stages: [2, 5]
-                },
-                {
-                    name: '跨区域互联',
-                    bg: '业务走出北京总部，分支机构与合作伙伴分布在异地，网络必须跨越广域网安全可靠地互联。从单臂路由、静态路由到 RIP/OSPF/BGP 动态路由，再到 PPP 广域网链路，逐步打通总部与分支。',
-                    stages: [3, 4]
-                },
-                {
-                    name: '安全防护',
-                    bg: '核心业务与财务数据陆续上线，员工开始远程办公，越权访问与数据泄露风险凸显。需要通过 ACL 访问控制、IPsec VPN 加密隧道与 NAT 地址转换，为业务筑起安全边界。',
-                    stages: [6]
-                },
-                {
-                    name: '智能运维',
-                    bg: '网络规模与复杂度持续上升，故障定位日益困难。借助 Wireshark 抓包与 Packet Tracer 数据流分析看清网络运行，并在 SOHO、酒店等真实业务场景中完成综合设计与优化。',
-                    stages: [7, 8]
-                }
-            ];
-            var cn = ['一', '二', '三', '四', '五'];
-
-            // 顶部通用入口（智能助教 / 智能自测）提升到工具栏
+            // 顶部通用入口（智能助教）提升到工具栏；智能自测改为每个阶段内单独入口
             var globalLinks = [];
+            var oldSelfTestLink = null;
             if (display) {
                 Array.prototype.slice.call(display.children).forEach(function(child) {
-                    if (child.classList && (child.classList.contains('info-link') || child.classList.contains('self-test-link'))) {
+                    if (child.classList && child.classList.contains('self-test-link')) {
+                        oldSelfTestLink = child; // 稍后移除全局入口
+                    } else if (child.classList && child.classList.contains('info-link')) {
                         globalLinks.push(child);
                     }
                 });
             }
 
-            var sections = [];
-            phases.forEach(function(phase, idx) {
-                var section = document.createElement('details');
-                section.className = 'overview-section';
-                section.id = 'overview-stage-' + (idx + 1);
-                if (idx === 0) section.open = true;
+            // 每个阶段对应的自测题库及名称
+            var testForStage = {
+                1: 'lan', 2: 'vlan', 3: 'singleArmRoute', 4: 'ppp',
+                5: 'appConfig', 6: 'ACL', 7: 'dataFlow', 8: 'comprehensive'
+            };
+            var testNames = {
+                lan: '局域网自测', vlan: 'VLAN自测', singleArmRoute: '单臂路由自测',
+                ppp: 'PPP自测', appConfig: '应用配置自测', ACL: 'ACL自测',
+                dataFlow: '数据流分析自测', comprehensive: '综合实践自测'
+            };
 
-                var summary = document.createElement('summary');
-                summary.innerHTML = '<span>项目' + cn[idx] + ' · ' + phase.name + '</span><span class="sum-tip">点击展开 / 折叠</span>';
-                section.appendChild(summary);
-
-                var intro = document.createElement('div');
-                intro.className = 'phase-intro';
-                intro.innerHTML = '<strong>业务情境：</strong>' + phase.bg;
-                section.appendChild(intro);
-
-                // 一个项目阶段可包含多个技术阶段；每个技术阶段自成一个左右分栏
-                phase.stages.forEach(function(n) {
-                    var left = document.getElementById('stage' + n);
-                    var right = document.getElementById('exp-stage' + n);
-                    if (!left && !right) return;
-                    var body = document.createElement('div');
-                    body.className = 'overview-body';
-                    var leftPane = document.createElement('div');
-                    leftPane.className = 'pane-left';
-                    var rightPane = document.createElement('div');
-                    rightPane.className = 'pane-right';
-                    if (left) leftPane.appendChild(left);
-                    if (right) rightPane.appendChild(right);
-                    body.appendChild(leftPane);
-                    body.appendChild(rightPane);
-                    section.appendChild(body);
+            // 从右侧说明区提取「标题 + 背景介绍/问题导入 + 模块导航」，
+            // 移到左侧（智能助教/智能自测入口下方）；详细知识点仍留在右侧
+            function extractHead(right) {
+                var head = [];
+                if (!right) return head;
+                Array.prototype.slice.call(right.children).forEach(function(child) {
+                    if (head.done) return;
+                    var tag = child.tagName.toLowerCase();
+                    var isTitle = (tag === 'h2');
+                    var isIntro = (tag === 'p') ||
+                        (child.classList && child.classList.contains('highlight'));
+                    var isNav = false;
+                    if (tag === 'div' && child.querySelector('.substage-btn')) isNav = true;
+                    // 阶段七的右侧是实验项目入口按钮，也算模块导航
+                    if (tag === 'div' && child.querySelector('.start-practice-btn')) isNav = true;
+                    // 知识点盒子与子阶段正文不属于头部，遇到即停止
+                    if (child.classList && (child.classList.contains('concept-box') ||
+                        child.classList.contains('exp-substage'))) {
+                        head.done = true;
+                        return;
+                    }
+                    if (isTitle || isIntro || isNav) {
+                        head.push(child);
+                    } else if (head.length > 0) {
+                        // 已经取到标题/背景后，遇到知识点等内容即停止
+                        head.done = true;
+                    }
                 });
+                // 若开头就是模块导航（如阶段八），去掉空跑前的判断
+                return head;
+            }
+
+            var sections = [];
+            for (var n = 1; n <= 8; n++) {
+                var left = document.getElementById('stage' + n);
+                var right = document.getElementById('exp-stage' + n);
+                if (!left && !right) continue;
+
+                var section = document.createElement('div');
+                section.className = 'overview-section';
+                section.id = 'overview-stage-' + n;
+
+                var body = document.createElement('div');
+                body.className = 'overview-body';
+                var leftPane = document.createElement('div');
+                leftPane.className = 'pane-left';
+                var rightPane = document.createElement('div');
+                rightPane.className = 'pane-right';
+
+                // 把右侧的标题/背景/问题导入/模块导航搬到左侧顶部
+                var head = extractHead(right);
+                var headWrap = document.createElement('div');
+                headWrap.className = 'stage-head';
+                head.forEach(function(el) { headWrap.appendChild(el); });
+
+                // 本阶段专属智能自测入口：点击后只显示对应任务的题目
+                var testKey = testForStage[n];
+                if (testKey) {
+                    var selfTest = document.createElement('a');
+                    selfTest.className = 'stage-self-test';
+                    selfTest.href = './self-test-page.html?test=' + testKey;
+                    selfTest.target = '_blank';
+                    selfTest.innerHTML = '📝 本阶段智能自测（' + testNames[testKey] + '）';
+                    headWrap.appendChild(selfTest);
+                }
+
+                if (head.length || testKey) leftPane.appendChild(headWrap);
+
+                if (left) leftPane.appendChild(left);
+                if (right) rightPane.appendChild(right);
+                body.appendChild(leftPane);
+                // 若右侧内容已被全部搬到左侧（如数据流分析阶段），不显示空的右栏
+                var rightHasContent = right && right.textContent.trim() !== '';
+                if (rightHasContent) {
+                    body.appendChild(rightPane);
+                } else {
+                    body.classList.add('single-column');
+                }
+                section.appendChild(body);
                 sections.push(section);
-            });
+            }
 
             var toolbar = document.createElement('div');
             toolbar.className = 'overview-toolbar';
-            var tip = document.createElement('span');
-            tip.textContent = '工程情境驱动：五大项目阶段全部内容都在本页，可逐个折叠查看';
-            toolbar.appendChild(tip);
             var links = document.createElement('span');
             links.className = 'overview-links';
             globalLinks.forEach(function(a) { links.appendChild(a); });
             toolbar.appendChild(links);
-            var actions = document.createElement('span');
-            actions.innerHTML = '<button type="button" id="expandAll">全部展开</button><button type="button" id="collapseAll">全部折叠</button>';
-            toolbar.appendChild(actions);
 
             content.innerHTML = '';
             content.appendChild(toolbar);
             sections.forEach(function(s) { content.appendChild(s); });
 
-            document.getElementById('expandAll').addEventListener('click', function() {
-                sections.forEach(function(s) { s.open = true; });
-            });
-            document.getElementById('collapseAll').addEventListener('click', function() {
-                sections.forEach(function(s) { s.open = false; });
-            });
+            // 只显示当前阶段，并高亮对应时间线项
+            function showStage(n) {
+                sections.forEach(function(s, i) {
+                    s.classList.toggle('active', (i + 1) === n);
+                });
+                document.querySelectorAll('.timeline-item').forEach(function(item) {
+                    item.classList.toggle('active', parseInt(item.getAttribute('data-stage'), 10) === n);
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
 
-            // 时间线改为页内导航：展开并滚动到对应项目阶段
+            // 时间线点击：切换到对应阶段
             document.querySelectorAll('.timeline-item').forEach(function(item) {
                 item.addEventListener('click', function() {
-                    var n = this.getAttribute('data-stage');
-                    var section = document.getElementById('overview-stage-' + n);
-                    if (section) {
-                        section.open = true;
-                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
+                    showStage(parseInt(this.getAttribute('data-stage'), 10));
                 });
             });
+
+            // 默认显示阶段一
+            showStage(1);
         }
 
         if (document.readyState === 'loading') {
