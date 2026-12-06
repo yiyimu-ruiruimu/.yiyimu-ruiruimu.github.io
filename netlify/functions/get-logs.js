@@ -4,6 +4,8 @@
 //       GET /api/get-logs?email=xxx@...       只看某个账户的记录（汇总仍为全部账户）
 //       GET /api/get-logs?type=login          只看进入平台记录
 //       GET /api/get-logs?type=operation      只看操作记录
+//       GET /api/get-logs?type=score          只看自测成绩
+//       GET /api/get-logs?test=vlan           只看某个测试项目的成绩
 
 const { getStore } = require('@netlify/blobs');
 
@@ -27,20 +29,24 @@ exports.handler = async (event, context) => {
     const params = event.queryStringParameters || {};
     const type = params.type || 'all';
     const emailFilter = (params.email || '').trim().toLowerCase();
+    const testFilter = (params.test || '').trim().toLowerCase();
     const store = getStore('logs');
 
     // 全量记录（用于汇总）与筛选后的明细（用于表格展示）
     const allLoginLogs = [];
     const allOperationLogs = [];
+    const allScores = [];
     const loginLogs = [];
     const operationLogs = [];
+    const scores = [];
 
     function accept(email) {
       return !emailFilter || String(email || '').toLowerCase() === emailFilter;
     }
 
     // 读取指定前缀的日志：先按 key（时间戳开头）倒序取最新，再解析
-    async function loadLogs(prefix, allBucket, filteredBucket) {
+    // extraAccept 用于成绩的项目筛选（不影响登录/操作日志）
+    async function loadLogs(prefix, allBucket, filteredBucket, extraAccept) {
       const { blobs } = await store.list({ prefix: prefix });
       const latest = blobs.slice().sort((a, b) => b.key.localeCompare(a.key)).slice(0, MAX_ENTRIES);
       for (const b of latest) {
@@ -48,7 +54,7 @@ exports.handler = async (event, context) => {
           const data = await store.get(b.key, { type: 'json' });
           if (!data) continue;
           allBucket.push(data);
-          if (accept(data.email)) filteredBucket.push(data);
+          if (accept(data.email) && (!extraAccept || extraAccept(data))) filteredBucket.push(data);
         } catch (e) { /* 跳过坏数据 */ }
       }
       allBucket.sort((a, b) => new Date(b.time) - new Date(a.time));
@@ -61,13 +67,21 @@ exports.handler = async (event, context) => {
     if (type === 'all' || type === 'operation') {
       await loadLogs('op/', allOperationLogs, operationLogs);
     }
+    if (type === 'all' || type === 'score') {
+      await loadLogs('score/', allScores, scores, function(s) {
+        return !testFilter || String(s.testKey || '').toLowerCase() === testFilter;
+      });
+    }
 
     // 按账户汇总：进入次数、操作次数、最后活跃时间（基于全量记录）
     const accounts = {};
     function touch(email) {
       const key = email || '未知用户';
       if (!accounts[key]) {
-        accounts[key] = { email: key, loginCount: 0, operationCount: 0, lastActive: null };
+        accounts[key] = {
+          email: key, loginCount: 0, operationCount: 0,
+          testCount: 0, scoreSum: 0, totalSum: 0, lastActive: null
+        };
       }
       return accounts[key];
     }
@@ -81,8 +95,19 @@ exports.handler = async (event, context) => {
       a.operationCount++;
       if (!a.lastActive || new Date(l.time) > new Date(a.lastActive)) a.lastActive = l.time;
     });
+    allScores.forEach(function(s) {
+      const a = touch(s.email);
+      a.testCount++;
+      a.scoreSum += (Number(s.score) || 0);
+      a.totalSum += (Number(s.total) || 0);
+      if (!a.lastActive || new Date(s.time) > new Date(a.lastActive)) a.lastActive = s.time;
+    });
     const accountSummary = Object.keys(accounts)
-      .map(function(k) { return accounts[k]; })
+      .map(function(k) {
+        const a = accounts[k];
+        a.avgScore = a.totalSum > 0 ? Math.round((a.scoreSum / a.totalSum) * 100) : null;
+        return a;
+      })
       .sort(function(a, b) { return new Date(b.lastActive || 0) - new Date(a.lastActive || 0); });
 
     return {
@@ -91,8 +116,10 @@ exports.handler = async (event, context) => {
       body: JSON.stringify({
         loginLogs: loginLogs,
         operationLogs: operationLogs,
+        scores: scores,
         accountSummary: accountSummary,
-        filterEmail: emailFilter || null
+        filterEmail: emailFilter || null,
+        filterTest: testFilter || null
       })
     };
   } catch (error) {

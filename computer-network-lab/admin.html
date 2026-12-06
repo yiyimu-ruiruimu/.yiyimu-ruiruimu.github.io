@@ -80,9 +80,9 @@
             padding: 12px 16px; background: #f7fafc; border-radius: 8px; margin-bottom: 16px;
             font-size: 14px;
         }
-        .filter-bar input {
+        .filter-bar input, .filter-bar select {
             padding: 7px 12px; border: 1px solid #cbd5e0; border-radius: 6px;
-            font-size: 14px; min-width: 220px;
+            font-size: 14px; min-width: 180px; background: #fff;
         }
         .filter-bar button {
             background: #2b6cb0; color: #fff; border: none; padding: 8px 16px;
@@ -100,6 +100,7 @@
     </style>
 </head>
 <body>
+    <script src="./nav-utils.js"></script>
     <div class="header">
         <h1>📊 课程平台管理后台</h1>
         <div class="btns">
@@ -109,13 +110,13 @@
         </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="sectionAccounts">
         <h2>① 账户一览（按账户汇总）</h2>
         <div class="tip">每个账户的进入次数、操作次数与最后活跃时间；点击邮箱可查看该账户的完整操作轨迹</div>
         <div id="accountTable"><div class="status">正在加载...</div></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="sectionLogs">
         <div class="filter-bar">
             <label for="emailFilter">按账户筛选：</label>
             <input type="text" id="emailFilter" placeholder="输入邮箱，如 272989398@qq.com">
@@ -132,6 +133,28 @@
         <h2>③ 操作行为记录</h2>
         <div class="tip">学生在平台里的学习操作（切换阶段、观看视频、下载资源、自测等）</div>
         <div id="opTable"><div class="status">正在加载...</div></div>
+    </div>
+
+    <div class="card" id="sectionScores">
+        <div class="filter-bar">
+            <label for="testFilter">按测试项目筛选：</label>
+            <select id="testFilter" onchange="applyTestFilter()">
+                <option value="">全部项目</option>
+                <option value="lan">局域网自测</option>
+                <option value="vlan">VLAN自测</option>
+                <option value="singleArmRoute">单臂路由自测</option>
+                <option value="staticRoute">静态路由自测</option>
+                <option value="dynamicRoute">动态路由自测</option>
+                <option value="ppp">PPP自测</option>
+                <option value="appConfig">应用配置自测</option>
+                <option value="ACL">ACL自测</option>
+                <option value="dataFlow">数据流分析自测</option>
+                <option value="comprehensive">综合实践自测</option>
+            </select>
+        </div>
+        <h2>④ 测试成绩记录</h2>
+        <div class="tip">登录学生完成自测后自动记录；未登录的测试不计入</div>
+        <div id="scoreTable"><div class="status">正在加载...</div></div>
     </div>
 
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
@@ -155,12 +178,24 @@
         document.getElementById('adminInfo').innerHTML =
             '管理员：' + esc(user.email) + ' <span class="badge">已验证</span>';
         loadLogs();
+
+        // 支持从导航条的「账户管理 / 查看日志」按钮定位到对应区块
+        var tab = new URLSearchParams(location.search).get('tab');
+        var target = tab === 'accounts' ? 'sectionAccounts' :
+            (tab === 'logs' ? 'sectionLogs' : (tab === 'scores' ? 'sectionScores' : null));
+        if (target) {
+            setTimeout(function () {
+                var el = document.getElementById(target);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 400);
+        }
     })();
 
     function showError(msg) {
         document.getElementById('accountTable').innerHTML = '<div class="status error">' + msg + '</div>';
         document.getElementById('loginTable').innerHTML = '<div class="status error">无数据</div>';
         document.getElementById('opTable').innerHTML = '<div class="status error">无数据</div>';
+        document.getElementById('scoreTable').innerHTML = '<div class="status error">无数据</div>';
     }
 
     // HTML 转义：日志内容来自用户提交，直接拼进 innerHTML 会造成存储型 XSS
@@ -180,16 +215,21 @@
     }
 
     var currentFilter = '';
+    var currentTest = '';
 
     async function loadLogs() {
         document.getElementById('accountTable').innerHTML = '<div class="status">正在加载...</div>';
         document.getElementById('loginTable').innerHTML = '<div class="status">正在加载...</div>';
         document.getElementById('opTable').innerHTML = '<div class="status">正在加载...</div>';
+        document.getElementById('scoreTable').innerHTML = '<div class="status">正在加载...</div>';
         try {
             var token = await getToken();
             if (!token) { showError('登录已过期，请刷新页面重新登录'); return; }
             var url = '/.netlify/functions/get-logs';
-            if (currentFilter) url += '?email=' + encodeURIComponent(currentFilter);
+            var qs = [];
+            if (currentFilter) qs.push('email=' + encodeURIComponent(currentFilter));
+            if (currentTest) qs.push('test=' + encodeURIComponent(currentTest));
+            if (qs.length) url += '?' + qs.join('&');
             var res = await fetch(url, {
                 headers: { 'Authorization': 'Bearer ' + token }
             });
@@ -202,6 +242,7 @@
             renderAccounts(data.accountSummary || []);
             renderLogin(data.loginLogs || []);
             renderOp(data.operationLogs || []);
+            renderScores(data.scores || []);
             var note = document.getElementById('filterNote');
             if (data.filterEmail) {
                 note.innerHTML = '<div class="filter-note">当前只看账户 <strong>' + esc(data.filterEmail) +
@@ -216,6 +257,11 @@
 
     function applyFilter() {
         currentFilter = document.getElementById('emailFilter').value.trim();
+        loadLogs();
+    }
+
+    function applyTestFilter() {
+        currentTest = document.getElementById('testFilter').value;
         loadLogs();
     }
 
@@ -238,12 +284,14 @@
                 '<div class="status">还没有账户数据——学生进入平台或操作后，这里会出现记录</div>';
             return;
         }
-        var html = '<table><tr><th>#</th><th>账户邮箱</th><th>进入次数</th><th>操作次数</th><th>最后活跃</th><th>操作</th></tr>';
+        var html = '<table><tr><th>#</th><th>账户邮箱</th><th>进入次数</th><th>操作次数</th><th>测试次数</th><th>平均正确率</th><th>最后活跃</th><th>操作</th></tr>';
         for (var i = 0; i < accounts.length; i++) {
             var a = accounts[i];
             var email = String(a.email || '未知用户');
+            var avg = (a.avgScore === null || a.avgScore === undefined) ? '-' : (a.avgScore + '%');
             html += '<tr><td>' + (i+1) + '</td><td>' + esc(email) + '</td><td>' +
                     (a.loginCount || 0) + '</td><td>' + (a.operationCount || 0) + '</td><td>' +
+                    (a.testCount || 0) + '</td><td>' + avg + '</td><td>' +
                     fmtTime(a.lastActive) + '</td><td><span class="account-link" data-email="' +
                     esc(email) + '">查看轨迹</span></td></tr>';
         }
@@ -291,6 +339,28 @@
         }
         html += '</table>';
         document.getElementById('opTable').innerHTML = html;
+    }
+
+    function renderScores(logs) {
+        if (logs.length === 0) {
+            document.getElementById('scoreTable').innerHTML =
+                '<div class="status">还没有成绩记录——登录学生完成自测后会自动记录</div>';
+            return;
+        }
+        var html = '<table><tr><th>#</th><th>学生邮箱</th><th>测试项目</th><th>得分</th><th>正确率</th>' +
+            '<th>理论</th><th>配置命令</th><th>故障排查</th><th>时间</th><th>IP地址</th></tr>';
+        for (var i = 0; i < logs.length; i++) {
+            var s = logs[i];
+            var scoreText = esc(s.score != null ? s.score : '-') + '/' + esc(s.total != null ? s.total : '-');
+            html += '<tr><td>' + (i+1) + '</td><td>' + esc(s.email) + '</td><td>' +
+                esc(s.testName || s.testKey || '-') + '</td><td>' + scoreText + '</td><td>' +
+                esc(s.accuracy != null ? (s.accuracy + '%') : '-') + '</td><td>' +
+                esc(s.theory || '-') + '</td><td>' + esc(s.config || '-') + '</td><td>' +
+                esc(s.troubleshoot || '-') + '</td><td>' + fmtTime(s.time) + '</td><td>' +
+                esc(s.ip || '-') + '</td></tr>';
+        }
+        html += '</table>';
+        document.getElementById('scoreTable').innerHTML = html;
     }
     </script>
 </body>

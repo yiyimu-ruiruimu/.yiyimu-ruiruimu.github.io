@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com/3.3.3"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- Netlify Identity：仅登录用户上报成绩 -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script src="../auth-utils.js"></script>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -62,6 +65,7 @@
     </style>
 </head>
 <body class="min-h-screen">
+    <script src="../nav-utils.js"></script>
     <!-- 首页 -->
     <div id="homePage" class="container mx-auto px-4 py-12">
         <div class="text-center mb-12">
@@ -1167,6 +1171,25 @@
         ]
         };
 
+        // 上报成绩到后台（仅登录用户会记录；未登录直接跳过，不影响使用）
+        async function reportScore(data) {
+            try {
+                if (typeof getToken !== 'function') return;
+                const token = await getToken();
+                if (!token) return;
+                await fetch('/.netlify/functions/track-score', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+            } catch (e) {
+                console.warn('成绩上报失败（不影响自测）:', e);
+            }
+        }
+
         // 页面控制函数
         function selectTest(testType) {
             currentTestType = testType;
@@ -1350,7 +1373,8 @@
                 } else if (question.type.includes('配置命令')) {
                     configCount++;
                     if (isCorrect) configCorrect++;
-                } else if (question.type.includes('错误与修正')) {
+                } else {
+                    // 故障排查题（兼容"错误与修正"等历史命名）
                     troubleshootCount++;
                     if (isCorrect) troubleshootCorrect++;
                 }
@@ -1373,6 +1397,18 @@
             // 显示结果页面
             document.getElementById('testPage').classList.add('hidden');
             document.getElementById('resultPage').classList.remove('hidden');
+
+            // 上报成绩（仅登录用户），失败不影响学生查看结果
+            reportScore({
+                testKey: currentTestType,
+                testName: testTitles[currentTestType] || currentTestType,
+                score: score,
+                total: currentQuestions.length,
+                accuracy: accuracy,
+                theory: theoryCount ? Math.round((theoryCorrect / theoryCount) * 100) + '%' : '-',
+                config: configCount ? Math.round((configCorrect / configCount) * 100) + '%' : '-',
+                troubleshoot: troubleshootCount ? Math.round((troubleshootCorrect / troubleshootCount) * 100) + '%' : '-'
+            });
 	
 // 生成并显示学习建议
 const suggestionsContainer = document.getElementById('suggestionsContainer');
