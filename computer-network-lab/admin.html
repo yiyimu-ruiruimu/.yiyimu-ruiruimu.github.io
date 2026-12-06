@@ -244,12 +244,16 @@
             renderOp(data.operationLogs || []);
             renderScores(data.scores || []);
             var note = document.getElementById('filterNote');
+            var notes = [];
             if (data.filterEmail) {
-                note.innerHTML = '<div class="filter-note">当前只看账户 <strong>' + esc(data.filterEmail) +
-                    '</strong> 的记录（账户一览仍为全部账户）。</div>';
-            } else {
-                note.innerHTML = '';
+                notes.push('<div class="filter-note">当前只看账户 <strong>' + esc(data.filterEmail) +
+                    '</strong> 的记录（账户一览仍为全部账户）。</div>');
             }
+            if (data.readErrors && data.readErrors.length) {
+                notes.push('<div class="filter-note" style="background:#fff5f5;color:#c53030;">' +
+                    '部分日志读取失败：' + esc(data.readErrors.join('；')) + '</div>');
+            }
+            note.innerHTML = notes.join('');
         } catch (e) {
             showError('网络错误：' + e.message);
         }

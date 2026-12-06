@@ -46,16 +46,24 @@ exports.handler = async (event, context) => {
 
     // 读取指定前缀的日志：先按 key（时间戳开头）倒序取最新，再解析
     // extraAccept 用于成绩的项目筛选（不影响登录/操作日志）
+    // 单个前缀失败不中断整体（例如某个 store 暂时不可用），错误收集到 readErrors 一并返回
+    const readErrors = [];
     async function loadLogs(prefix, allBucket, filteredBucket, extraAccept) {
-      const { blobs } = await store.list({ prefix: prefix });
-      const latest = blobs.slice().sort((a, b) => b.key.localeCompare(a.key)).slice(0, MAX_ENTRIES);
-      for (const b of latest) {
-        try {
-          const data = await store.get(b.key, { type: 'json' });
-          if (!data) continue;
-          allBucket.push(data);
-          if (accept(data.email) && (!extraAccept || extraAccept(data))) filteredBucket.push(data);
-        } catch (e) { /* 跳过坏数据 */ }
+      try {
+        const result = await store.list({ prefix: prefix });
+        const blobs = (result && result.blobs) || [];
+        const latest = blobs.slice().sort((a, b) => b.key.localeCompare(a.key)).slice(0, MAX_ENTRIES);
+        for (const b of latest) {
+          try {
+            const data = await store.get(b.key, { type: 'json' });
+            if (!data) continue;
+            allBucket.push(data);
+            if (accept(data.email) && (!extraAccept || extraAccept(data))) filteredBucket.push(data);
+          } catch (e) { /* 跳过坏数据 */ }
+        }
+      } catch (e) {
+        console.error('读取日志失败 ' + prefix + ':', e);
+        readErrors.push(prefix + ': ' + (e && e.message ? e.message : String(e)));
       }
       allBucket.sort((a, b) => new Date(b.time) - new Date(a.time));
       filteredBucket.sort((a, b) => new Date(b.time) - new Date(a.time));
@@ -119,14 +127,18 @@ exports.handler = async (event, context) => {
         scores: scores,
         accountSummary: accountSummary,
         filterEmail: emailFilter || null,
-        filterTest: testFilter || null
+        filterTest: testFilter || null,
+        readErrors: readErrors
       })
     };
   } catch (error) {
     console.error('查询日志失败:', error);
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: '查询失败' })
+      body: JSON.stringify({
+        error: '查询失败：' + (error && error.message ? error.message : String(error)),
+        errorType: error && error.name ? error.name : 'Error'
+      })
     };
   }
 };
